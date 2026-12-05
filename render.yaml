@@ -1,0 +1,30 @@
+# Render Blueprint for the backend API (Dashboard -> New -> Blueprint).
+# Secrets are marked sync: false so Render asks for them; nothing is stored here.
+services:
+  - type: web
+    name: resume-builder-api
+    runtime: node
+    rootDir: backend
+    plan: standard # Chrome for PDFs: ~1.6 GB recommended; starter (512 MB) may work for light use
+    region: singapore
+    buildCommand: npm ci
+    # Runs the idempotent schema migration on every deploy, then starts the API
+    startCommand: npm run migrate && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TPO_INVITE_CODE
+        sync: false
