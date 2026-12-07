@@ -374,7 +374,7 @@ function generateRuleBasedContent(freeText, selectedRole, skills) {
     skills: mentioned.slice(0, 15),
     certifications: [],
     achievements: [],
-    suggestions: 'AI is temporarily unavailable, so only a summary and skills were extracted. Try again in a minute for full results.',
+    suggestions: 'The service is busy right now, so only a summary and skills were picked up. Try again in a minute for full results.',
     provider: 'fallback',
   };
 }

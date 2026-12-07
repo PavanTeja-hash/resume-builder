@@ -46,12 +46,12 @@ export default function CoverLetterPage() {
   }, [letter, id]);
 
   const generate = async () => {
-    if (letter.trim() && !window.confirm('Replace the current letter with a new AI draft?')) return;
+    if (letter.trim() && !window.confirm('Replace the current letter with a new draft?')) return;
     setBusy(true);
     try {
       const res = await aiAPI.coverLetter({ resumeId: id, jd, company, role });
       setLetter(res.data.letter);
-      toast.success(res.data.provider === 'fallback' ? 'The writer was busy, so here is a simple draft to edit' : 'Draft ready. Edit anything you like.');
+      toast.success(res.data.provider === 'fallback' ? 'Here is a simple draft to edit. Try again in a minute for a fuller one.' : 'Draft ready. Edit anything you like.');
     } catch (err) {
       toast.error(await errorMessage(err, 'Could not write the letter'));
     }

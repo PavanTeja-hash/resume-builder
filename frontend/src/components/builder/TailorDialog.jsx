@@ -49,7 +49,7 @@ export default function TailorDialog({ open, onClose, jd }) {
     >
       <div className="space-y-3 text-sm">
         <p className="text-surface-600">
-          AI rewrites your summary and bullet points to use this job's wording. It works on a <strong>new copy</strong>,
+          We reword your summary and bullet points to use this job's wording. It works on a <strong>new copy</strong>,
           so your original resume stays exactly as it is, and it never adds skills you haven't listed.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

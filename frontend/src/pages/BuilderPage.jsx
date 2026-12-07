@@ -34,7 +34,7 @@ const steps = [
   { id: 'projects', label: 'Projects', icon: HiOutlineCode, desc: 'Showcase your personal and academic projects' },
   { id: 'skills', label: 'Skills', icon: HiOutlineStar, desc: 'Tap suggestions to add them, or type your own' },
   { id: 'extras', label: 'Certifications & More', icon: HiOutlineBadgeCheck, desc: 'Add certifications, achievements, languages, and hobbies' },
-  { id: 'ai', label: 'AI Assist', icon: HiOutlineLightningBolt, desc: 'Describe yourself in plain words and let AI fill in the gaps' },
+  { id: 'ai', label: 'Quick fill', icon: HiOutlineLightningBolt, desc: 'Describe yourself in plain words and we fill in the gaps' },
   { id: 'template', label: 'Template', icon: HiOutlineTemplate, desc: 'Choose how your resume will look' },
 ];
 

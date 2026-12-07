@@ -38,7 +38,7 @@ export default function PersonalInfoForm({ data = {}, summary = '', onChange, on
         ))}
       </div>
 
-      {/* Summary / Objective (stored at the top level of the resume, where templates and AI read it) */}
+      {/* Summary / Objective (stored at the top level of the resume, where templates and the writer read it) */}
       <div>
         <label htmlFor="pi-summary" className="block text-sm font-medium text-surface-600 mb-1.5">Professional Summary</label>
         <AIPolishTextarea
@@ -50,7 +50,7 @@ export default function PersonalInfoForm({ data = {}, summary = '', onChange, on
           rows={3}
           className="w-full px-4 py-2.5 rounded-lg border border-surface-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-base sm:text-sm resize-y transition-colors"
         />
-        <p className="text-xs text-surface-400 mt-1">Rough notes are fine. Tap Enhance to turn them into two or three clear sentences, or leave this empty and the AI Assist step can write one.</p>
+        <p className="text-xs text-surface-400 mt-1">Rough notes are fine. Tap Enhance to turn them into two or three clear sentences, or leave this empty and the Quick fill step can write one.</p>
       </div>
     </div>
   );

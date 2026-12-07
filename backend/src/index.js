@@ -82,7 +82,7 @@ app.use('/api/auth/signup', rateLimit({
 const aiLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute
   max: 10,
-  message: { error: 'AI rate limit reached. Please wait a moment.' },
+  message: { error: 'Too many requests. Please wait a moment and try again.' },
 });
 app.use('/api/ai/generate', aiLimiter);
 // "Enhance" sits on every text field, so it gets its own, larger allowance

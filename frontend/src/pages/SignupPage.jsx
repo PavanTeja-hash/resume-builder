@@ -41,7 +41,7 @@ export default function SignupPage() {
           <div className="w-10 h-10 rounded-lg bg-surface-900 flex items-center justify-center">
             <span className="text-white font-bold text-lg">R</span>
           </div>
-          <span className="font-bold text-2xl tracking-tight text-surface-900">ResumeAI</span>
+          <span className="font-bold text-2xl tracking-tight text-surface-900">Resume Builder</span>
         </Link>
 
         <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-10 border border-surface-200">

@@ -56,7 +56,7 @@ export default function ImportDialog({ open, onClose }) {
       const d = res.data.data;
       setData(d);
       setSections(IMPORT_SECTIONS.filter((k) => preview(d, k)));
-      if (res.data.provider === 'fallback') toast('AI was busy, so only basic details were read. You can try again in a minute.', { duration: 5000 });
+      if (res.data.provider === 'fallback') toast('The service was busy, so only basic details were picked up. You can try again in a minute.', { duration: 5000 });
     } catch (err) {
       toast.error(await errorMessage(err, 'Could not read that PDF'));
       setFileName('');

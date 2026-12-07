@@ -32,7 +32,7 @@ router.post('/generate', authenticateToken, async (req, res) => {
 
     if (!freeText || typeof freeText !== 'string' || freeText.trim().length < 20) {
       return res.status(400).json({
-        error: 'Please provide at least a few sentences about yourself for the AI to work with.',
+        error: 'Please write at least a few sentences about yourself.',
       });
     }
 
@@ -41,7 +41,7 @@ router.post('/generate', authenticateToken, async (req, res) => {
     res.json({ generated: result });
   } catch (err) {
     console.error('AI generation error:', err);
-    res.status(500).json({ error: 'AI generation failed. Please try again.' });
+    res.status(500).json({ error: 'Could not fill in your resume. Please try again.' });
   }
 });
 

@@ -1,4 +1,4 @@
-# Deploying ResumeAI
+# Deploying Resume Builder
 
 Backend (Express API + PDF rendering) → **Render**. Frontend (Vite SPA) → **Vercel**. Database → **Neon** (already in use).
 

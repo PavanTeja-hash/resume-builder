@@ -31,7 +31,7 @@ export async function tailorResume(resume, jd, { company = '', role = '' } = {})
   (resume.experience || []).forEach((e, i) => entryLines(e).forEach((t, j) => items.push({ id: `e${i}.${j}`, text: t })));
   (resume.projects || []).forEach((p, i) => entryLines(p).forEach((t, j) => items.push({ id: `p${i}.${j}`, text: t })));
   if (!items.length) {
-    const err = new Error('Add a summary or some project/experience points first — there is nothing to tailor yet.');
+    const err = new Error('Add a summary or some project or experience points first. There is nothing to tailor yet.');
     err.code = 'NOTHING_TO_TAILOR';
     throw err;
   }
@@ -47,7 +47,7 @@ ${JSON.stringify(items.slice(0, 45))}`;
 
   const res = await callLLM({ task: 'tailor', system: TAILOR_PROMPT, user, json: true, maxTokens: 3000, temperature: 0.4 });
   if (!res) {
-    const err = new Error('AI is unavailable right now, so your resume was not tailored. Please try again in a minute.');
+    const err = new Error('This service is busy right now, so your resume was not tailored. Please try again in a minute.');
     err.code = 'AI_UNAVAILABLE';
     throw err;
   }

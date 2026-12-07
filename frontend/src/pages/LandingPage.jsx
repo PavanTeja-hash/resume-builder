@@ -171,7 +171,7 @@ const FEATURES = [
 
 const FAQ = [
   ['Is it free for students?', 'Yes. Building, Enhance, the ATS score and PDF downloads are all free.'],
-  ['Will it make things up?', 'No. It only rewords what you give it. It will not add skills, companies or numbers you did not mention, and tailoring always works on a separate copy.'],
+  ['Will it add things I did not do?', 'No. It only rewords what you give it. It will not add skills, companies or numbers you did not mention, and tailoring always works on a separate copy.'],
   ['What if I have no internship?', 'Most freshers don\'t. We help you show hackathons, clubs, NSS or NCC, and coursework projects instead.'],
   ['Does it handle Indian formats?', 'Yes. CGPA or percentage, Class X and XII with board, branch, and an optional backlogs field, in every template.'],
   ['Will it pass ATS?', 'Every template uses real, selectable text in a layout parsers can follow. Your live score shows exactly what to fix.'],
@@ -201,7 +201,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-surface-900 flex items-center justify-center"><span className="text-white font-bold text-sm">R</span></div>
-            <span className="font-bold text-lg tracking-tight text-surface-900">ResumeAI</span>
+            <span className="font-bold text-lg tracking-tight text-surface-900">Resume Builder</span>
           </Link>
           <div className="hidden md:flex items-center gap-8 text-sm font-medium text-surface-600">
             <a href="#how" className="hover:text-primary-600">How it works</a>
@@ -330,7 +330,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-surface-500">
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-surface-900 flex items-center justify-center"><span className="text-white font-bold text-xs">R</span></div>
-            <span className="font-semibold text-surface-800">ResumeAI</span>
+            <span className="font-semibold text-surface-800">Resume Builder</span>
             <span className="hidden sm:inline">· Resumes for Indian campus placements</span>
           </div>
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Footer">
@@ -339,7 +339,7 @@ export default function LandingPage() {
             <a href="#faq" className="hover:text-primary-600">FAQ</a>
             <Link to="/login" className="hover:text-primary-600">Log in</Link>
           </nav>
-          <p>© {new Date().getFullYear()} ResumeAI</p>
+          <p>© {new Date().getFullYear()} Resume Builder</p>
         </div>
       </footer>
     </div>

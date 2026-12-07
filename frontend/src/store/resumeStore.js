@@ -159,7 +159,7 @@ const useResumeStore = create((set, get) => ({
       });
       return { changes, alternativeSummary, suggestions: generated.suggestions || '', provider: generated.provider };
     } catch (err) {
-      set({ aiLoading: false, error: 'AI generation failed' });
+      set({ aiLoading: false, error: 'Could not fill in your resume' });
       throw err;
     }
   },

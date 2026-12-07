@@ -36,7 +36,7 @@ export default function LoginPage() {
           <div className="w-10 h-10 rounded-lg bg-surface-900 flex items-center justify-center">
             <span className="text-white font-bold text-lg">R</span>
           </div>
-          <span className="font-bold text-2xl tracking-tight text-surface-900">ResumeAI</span>
+          <span className="font-bold text-2xl tracking-tight text-surface-900">Resume Builder</span>
         </Link>
 
         {/* Card */}

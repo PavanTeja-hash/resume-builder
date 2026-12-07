@@ -33,7 +33,7 @@ export default function FreeTextInput() {
 
   const handleGenerate = async () => {
     if (freeText.trim().length < MIN_CHARS) {
-      toast.error(`Please write at least ${MIN_CHARS} characters for AI to work with`);
+      toast.error(`Please write at least ${MIN_CHARS} characters so there is enough to work with`);
       return;
     }
     try {
@@ -48,13 +48,13 @@ export default function FreeTextInput() {
         toast('No changes. Your resume already includes everything in your notes.', { duration: 5000 });
       }
     } catch (err) {
-      toast.error(err.response?.data?.error || 'AI generation failed. Try again.');
+      toast.error(err.response?.data?.error || 'Could not add your notes. Please try again.');
     }
   };
 
   const useAltSummary = () => {
     updateField('summary', result.alternativeSummary);
-    setResult((r) => ({ ...r, alternativeSummary: null, changes: [...r.changes, 'Summary (replaced with AI version)'] }));
+    setResult((r) => ({ ...r, alternativeSummary: null, changes: [...r.changes, 'Summary (replaced with the suggested version)'] }));
     toast.success('Summary replaced');
   };
 
@@ -63,11 +63,11 @@ export default function FreeTextInput() {
       <div>
         <label htmlFor="free-text" className="block text-sm font-semibold text-surface-700 mb-1">
           <HiOutlineLightningBolt className="inline mr-1.5 text-amber-500" />
-          Tell AI about yourself
+          Tell us about yourself
         </label>
         <p className="text-xs text-surface-500 mb-3">
           Skipped a section, or not sure how to word things? Write about yourself the way you'd tell a friend. Short, simple sentences are perfect.
-          AI turns them into resume points and <strong>adds</strong> them to the right sections. It never deletes what you already wrote.
+          We turn them into resume points and <strong>adds</strong> them to the right sections. It never deletes what you already wrote.
         </p>
 
         <div className="rounded-xl border border-surface-200 bg-surface-50 p-3 mb-3">
@@ -111,7 +111,7 @@ export default function FreeTextInput() {
         <div className="flex items-center justify-between mt-2">
           <span className="text-xs text-surface-400">
             {loading
-              ? <span className="text-primary-600 animate-pulse">AI is reading your notes and filling in your resume…</span>
+              ? <span className="text-primary-600 animate-pulse">Reading your notes and filling in your resume…</span>
               : <>{freeText.length} characters {freeText.length > 0 && freeText.trim().length < MIN_CHARS ? `(min ${MIN_CHARS})` : freeText.length > 0 && '· 3 to 8 sentences works best'}</>}
           </span>
           <motion.button
@@ -148,7 +148,7 @@ export default function FreeTextInput() {
 
           {result.alternativeSummary && (
             <div className="rounded-lg bg-primary-50/60 border border-primary-100 p-3">
-              <p className="text-xs font-semibold text-primary-700 mb-1">AI's version of your summary (your current one was kept)</p>
+              <p className="text-xs font-semibold text-primary-700 mb-1">Suggested summary (your current one was kept)</p>
               <p className="text-sm text-surface-700">{result.alternativeSummary}</p>
               <button type="button" onClick={useAltSummary} className="mt-2 text-xs font-medium text-primary-600 hover:text-primary-700">
                 Use this summary instead
@@ -160,7 +160,7 @@ export default function FreeTextInput() {
             <p className="text-xs text-surface-500"><strong className="text-surface-600">Tip:</strong> {result.suggestions}</p>
           )}
           {result.provider === 'fallback' && (
-            <p className="text-xs text-amber-700">AI service was unavailable, so a basic offline helper was used. Try again in a minute for better results.</p>
+            <p className="text-xs text-amber-700">The service was busy, so only a basic version could be made. Try again in a minute for better results.</p>
           )}
         </div>
       )}

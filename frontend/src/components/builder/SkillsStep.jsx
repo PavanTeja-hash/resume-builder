@@ -66,7 +66,7 @@ export default function SkillsStep() {
         else toast.success(suggested.length ? `${suggested.length} skill suggestions ready. Tap one to add it.` : 'No new skills to suggest right now');
       }
     } catch (err) {
-      if (!silent) toast.error(err.response?.data?.error || 'Could not get AI suggestions');
+      if (!silent) toast.error(err.response?.data?.error || 'Could not load suggestions');
     }
     setAiLoading(false);
   };
@@ -89,7 +89,7 @@ export default function SkillsStep() {
         suggestionGroups={dedupeGroups([
           { label: 'Used in your projects', items: fromProjects },
           aiIsReal
-            ? { label: 'AI suggestions for you', items: aiSkills, accent: 'ai' }
+            ? { label: 'Suggested for you', items: aiSkills, accent: 'ai' }
             : { label: 'Suggested for you', items: aiSkills },
           { label: role ? `Common for ${role}` : 'Common skills', items: roleSkills },
         ])}
@@ -98,7 +98,7 @@ export default function SkillsStep() {
       <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-primary-50/60 border border-primary-100">
         <p className="text-xs text-surface-600">
           {role
-            ? 'AI looks at your target role, projects and experience to suggest skills you might have missed.'
+            ? 'We look at your target role, projects and experience to suggest skills you might have missed.'
             : 'Tip: pick a Target Role in step 1 to get role-specific suggestions.'}
         </p>
         <button
@@ -108,7 +108,7 @@ export default function SkillsStep() {
           className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary-600 hover:bg-primary-700 transition-colors text-white disabled:opacity-60"
         >
           {aiLoading && <Spinner className="h-3.5 w-3.5" />}
-          {aiLoading ? 'Finding skills…' : aiSkills.length ? 'Refresh AI suggestions' : 'Suggest skills with AI'}
+          {aiLoading ? 'Finding skills…' : aiSkills.length ? 'Refresh suggestions' : 'Suggest skills'}
         </button>
       </div>
     </div>
