@@ -71,29 +71,29 @@ export function computeATSScore(r, roleSkills = []) {
   const links = [p.linkedin, p.github, p.portfolio].filter(Boolean).length;
   add('contact', 'Contact details', (contact / 3) * 7 + (links ? 3 : 0) - (p.email && !emailOk ? 3 : 0), 10,
     contact < 3 ? 'Add your full name, email and phone number.'
-      : !links ? 'Add a LinkedIn or GitHub link — recruiters check them.'
+      : !links ? 'Add a LinkedIn or GitHub link. Recruiters check them.'
         : p.email && !emailOk ? 'Your email looks invalid.' : '');
 
   // 2. Summary (10)
   const sumWords = String(r.summary || '').trim().split(/\s+/).filter(Boolean).length;
   add('summary', 'Profile summary', sumWords === 0 ? 0 : sumWords < 20 ? 5 : sumWords <= 80 ? 10 : 6, 10,
-    sumWords === 0 ? 'Add a 2–3 line summary saying who you are and the role you want.'
-      : sumWords < 20 ? 'Your summary is very short — aim for 2–3 lines (25–60 words).'
-        : sumWords > 80 ? 'Your summary is long — keep it under 60 words.' : '');
+    sumWords === 0 ? 'Add a two or three line summary saying who you are and the role you want.'
+      : sumWords < 20 ? 'Your summary is very short. Aim for two or three lines (25 to 60 words).'
+        : sumWords > 80 ? 'Your summary is long. Keep it under 60 words.' : '');
 
   // 3. Education (10)
   const edu = (r.education || []).filter((e) => e.institution || e.degree);
   const eduWithScore = edu.filter((e) => String(e.score || '').trim());
   add('education', 'Education', edu.length ? 6 + (eduWithScore.length ? 4 : 0) : 0, 10,
     !edu.length ? 'Add your college (and 12th/10th if your placement cell asks for it).'
-      : !eduWithScore.length ? 'Add your CGPA or percentage — campus recruiters filter on it.' : '');
+      : !eduWithScore.length ? 'Add your CGPA or percentage. Campus recruiters filter on it.' : '');
 
   // 4. Projects / experience depth (15)
   const exp = (r.experience || []).filter((e) => e.company || e.role);
   const proj = (r.projects || []).filter((x) => x.title);
   const depth = Math.min(exp.length * 6 + proj.length * 5, 15);
   add('depth', 'Projects & experience', depth, 15,
-    !exp.length && !proj.length ? 'Add at least 2 projects — for students they matter as much as experience.'
+    !exp.length && !proj.length ? 'Add at least 2 projects. For students they matter as much as experience.'
       : depth < 15 ? (proj.length < 2 ? 'Add one more project to show range.' : 'Add an internship, hackathon or freelance work if you have one.') : '');
 
   // 5. Bullet quality: action verbs (15)
@@ -103,14 +103,14 @@ export function computeATSScore(r, roleSkills = []) {
   const verbRatio = bullets.length ? strong.length / bullets.length : 0;
   add('verbs', 'Strong action verbs', bullets.length ? verbRatio * 15 : 0, 15,
     !bullets.length ? 'Describe your projects in bullet points (one line each).'
-      : weak.length ? `Start bullets with action verbs like "Built", "Developed", "Improved" — e.g. rewrite "${weak[0].slice(0, 40)}…".`
+      : weak.length ? `Start bullets with action verbs like "Built", "Developed", "Improved". For example, rewrite "${weak[0].slice(0, 40)}…".`
         : verbRatio < 0.8 ? 'Start every bullet with an action verb (Built, Designed, Led…).' : '');
 
   // 6. Quantified impact (15)
   const quantified = bullets.filter((b) => /\d|%|₹|\$/.test(b));
   const qRatio = bullets.length ? quantified.length / bullets.length : 0;
   add('numbers', 'Measurable results', bullets.length ? Math.min(qRatio / 0.5, 1) * 15 : 0, 15,
-    qRatio < 0.5 ? 'Add numbers to at least half your bullets — users, %, time saved, team size, marks.' : '');
+    qRatio < 0.5 ? 'Add numbers to at least half your bullets: users, %, time saved, team size, marks.' : '');
 
   // 7. Skills + role keywords (15)
   const skills = (r.skills || []).filter(Boolean);
@@ -120,7 +120,7 @@ export function computeATSScore(r, roleSkills = []) {
     + (roleSkills.length ? Math.min(roleHits.length / Math.min(roleSkills.length, 8), 1) * 8 : (skills.length >= 6 ? 8 : 4));
   const missingRole = roleSkills.filter((s) => !hasWord(text, lc(s))).slice(0, 4);
   add('skills', 'Skills & keywords', skillPts, 15,
-    skills.length < 6 ? 'List at least 6–10 relevant skills.'
+    skills.length < 6 ? 'List at least 6 to 10 relevant skills.'
       : missingRole.length && roleHits.length < 6 ? `For ${r.selectedRole || 'your role'}, consider adding (only if you know them): ${missingRole.join(', ')}.` : '');
 
   // 8. Length & bullet length (10)
@@ -128,9 +128,9 @@ export function computeATSScore(r, roleSkills = []) {
   const longBullets = bullets.filter((b) => b.split(/\s+/).length > 30);
   const lenPts = (words < 150 ? 4 : words > 700 ? 6 : 10) - (longBullets.length ? 3 : 0);
   add('length', 'Length & readability', Math.max(lenPts, 0), 10,
-    words < 150 ? 'Your resume is thin — add more detail to projects and skills.'
-      : words > 700 ? 'Too long for one page — cut weaker points.'
-        : longBullets.length ? 'Some bullets are too long — keep each under 2 lines.' : '');
+    words < 150 ? 'Your resume is thin. Add more detail to projects and skills.'
+      : words > 700 ? 'Too long for one page. Cut the weaker points.'
+        : longBullets.length ? 'Some bullets are too long. Keep each one under 2 lines.' : '');
 
   const score = Math.max(0, Math.min(100, checks.reduce((s, c) => s + c.points, 0)));
   const grade = score >= 85 ? 'Excellent' : score >= 70 ? 'Good' : score >= 50 ? 'Fair' : 'Needs work';

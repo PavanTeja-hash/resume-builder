@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import toast from 'react-hot-toast';
-import { HiOutlineSparkles, HiOutlineLightningBolt, HiOutlineCheckCircle, HiOutlineInformationCircle } from 'react-icons/hi';
+import { HiOutlineLightningBolt, HiOutlineCheckCircle, HiOutlineInformationCircle } from 'react-icons/hi';
 import useResumeStore from '../../store/resumeStore';
 import Spinner from '../ui/Spinner';
 
@@ -43,9 +43,9 @@ export default function FreeTextInput() {
       if (out.changes.length) {
         toast.success(`Updated: ${out.changes.map((c) => c.split(' (')[0]).join(', ')}`, { duration: 5000 });
       } else if (out.alternativeSummary) {
-        toast('Nothing new to add — but AI wrote an alternative summary you can use below.', { duration: 5000 });
+        toast('Nothing new to add, but there is an alternative summary you can use below.', { duration: 5000 });
       } else {
-        toast('No changes — your resume already includes everything in your notes.', { duration: 5000 });
+        toast('No changes. Your resume already includes everything in your notes.', { duration: 5000 });
       }
     } catch (err) {
       toast.error(err.response?.data?.error || 'AI generation failed. Try again.');
@@ -66,14 +66,14 @@ export default function FreeTextInput() {
           Tell AI about yourself
         </label>
         <p className="text-xs text-surface-500 mb-3">
-          Skipped a section, or not sure how to word things? Write about yourself the way you'd tell a friend — short, simple sentences are perfect.
+          Skipped a section, or not sure how to word things? Write about yourself the way you'd tell a friend. Short, simple sentences are perfect.
           AI turns them into resume points and <strong>adds</strong> them to the right sections. It never deletes what you already wrote.
         </p>
 
         <div className="rounded-xl border border-surface-200 bg-surface-50 p-3 mb-3">
           <p className="text-xs font-semibold text-surface-600 mb-2">
             Try to cover these{' '}
-            <span className="font-normal text-surface-400">({covered}/{CHECKLIST.length} mentioned) — tap + to add a sentence you can fill in</span>
+            <span className="font-normal text-surface-400">({covered}/{CHECKLIST.length} mentioned). Tap + to add a sentence you can fill in.</span>
           </p>
           <ul className="space-y-1.5">
             {CHECKLIST.map((c) => {
@@ -106,13 +106,13 @@ export default function FreeTextInput() {
           rows={7}
           readOnly={loading}
           aria-busy={loading}
-          className="w-full px-4 py-3 rounded-xl border border-surface-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none text-sm resize-y transition-all"
+          className="w-full px-4 py-3 rounded-lg border border-surface-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-base sm:text-sm resize-y transition-colors"
         />
         <div className="flex items-center justify-between mt-2">
           <span className="text-xs text-surface-400">
             {loading
               ? <span className="text-primary-600 animate-pulse">AI is reading your notes and filling in your resume…</span>
-              : <>{freeText.length} characters {freeText.length > 0 && freeText.trim().length < MIN_CHARS ? `(min ${MIN_CHARS})` : freeText.length > 0 && '· 3–8 sentences works best'}</>}
+              : <>{freeText.length} characters {freeText.length > 0 && freeText.trim().length < MIN_CHARS ? `(min ${MIN_CHARS})` : freeText.length > 0 && '· 3 to 8 sentences works best'}</>}
           </span>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -120,9 +120,9 @@ export default function FreeTextInput() {
             type="button"
             onClick={handleGenerate}
             disabled={loading || freeText.trim().length < MIN_CHARS}
-            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-500 to-accent-500 text-white font-medium text-sm shadow-lg shadow-primary-500/25 hover:shadow-primary-500/40 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 transition-colors text-white font-medium text-sm disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? <><Spinner /> Adding to your resume…</> : <><HiOutlineSparkles /> Add to my resume with AI</>}
+            {loading ? <><Spinner /> Adding to your resume…</> : 'Add to my resume'}
           </motion.button>
         </div>
       </div>
@@ -142,7 +142,7 @@ export default function FreeTextInput() {
             </div>
           ) : (
             <p className="text-sm text-surface-600 flex items-center gap-1.5">
-              <HiOutlineInformationCircle className="text-surface-400" /> No fields were changed — nothing new was found in your notes.
+              <HiOutlineInformationCircle className="text-surface-400" /> No fields were changed. Nothing new was found in your notes.
             </p>
           )}
 
@@ -167,7 +167,7 @@ export default function FreeTextInput() {
 
       <div className="bg-amber-50 border border-amber-200 rounded-xl p-3">
         <p className="text-xs text-amber-700">
-          <strong>Tip:</strong> Mention real numbers (users, %, marks, team size) and technologies. AI won't invent facts — it only polishes what you give it.
+          <strong>Tip:</strong> Mention real numbers (users, %, marks, team size) and technologies. Nothing gets invented. Enhance only rewords what you give it.
         </p>
       </div>
     </div>

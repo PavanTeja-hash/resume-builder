@@ -24,7 +24,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen animated-gradient flex items-center justify-center px-4">
+    <div className="min-h-screen bg-paper flex items-center justify-center px-4">
       <motion.div
         className="w-full max-w-md"
         initial={{ opacity: 0, y: 20 }}
@@ -33,16 +33,16 @@ export default function LoginPage() {
       >
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 justify-center mb-8">
-          <div className="w-10 h-10 rounded-xl bg-primary-500 flex items-center justify-center shadow-lg shadow-primary-500/25">
+          <div className="w-10 h-10 rounded-lg bg-surface-900 flex items-center justify-center">
             <span className="text-white font-bold text-lg">R</span>
           </div>
-          <span className="font-bold text-2xl text-surface-900">ResumeAI</span>
+          <span className="font-bold text-2xl tracking-tight text-surface-900">ResumeAI</span>
         </Link>
 
         {/* Card */}
-        <div className="bg-white rounded-3xl shadow-xl p-8 border border-surface-200/50">
-          <h1 className="text-2xl font-bold text-surface-900 mb-1">Welcome back</h1>
-          <p className="text-surface-500 mb-8">Log in to continue building your resume</p>
+        <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-10 border border-surface-200">
+          <h1 className="text-3xl text-surface-900 mb-2">Welcome back</h1>
+          <p className="text-surface-600 mb-8">Log in to continue building your resume</p>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
@@ -53,7 +53,7 @@ export default function LoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-11 pr-4 py-3 rounded-xl border border-surface-200 bg-surface-50 focus:bg-white focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none transition-all text-sm"
+                  className="w-full pl-11 pr-4 py-3 rounded-lg border border-surface-300 bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-colors text-base"
                   placeholder="you@college.edu"
                   required
                 />
@@ -68,7 +68,7 @@ export default function LoginPage() {
                   type={showPw ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-11 pr-11 py-3 rounded-xl border border-surface-200 bg-surface-50 focus:bg-white focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none transition-all text-sm"
+                  className="w-full pl-11 pr-11 py-3 rounded-lg border border-surface-300 bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-colors text-base"
                   placeholder="Enter your password"
                   required
                 />
@@ -85,7 +85,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 bg-primary-500 text-white font-semibold rounded-xl hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3.5 bg-primary-600 text-white text-base font-semibold rounded-lg hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <span className="flex items-center justify-center gap-2">

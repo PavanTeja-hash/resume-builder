@@ -9,9 +9,9 @@ import Spinner from '../ui/Spinner';
 
 // Live, whole-page A4 preview. The page is scaled to fit the panel's width and
 // height, so every section (down to hobbies) is visible without scrolling.
-//   beforeDownload: async () => void   — e.g. save pending edits first
-//   onDownloaded:   () => void         — called after a clean PDF download
-//   onClose:        () => void         — shows a close button (mobile overlay)
+//   beforeDownload: async () => void   e.g. save pending edits first
+//   onDownloaded:   () => void         called after a clean PDF download
+//   onClose:        () => void         shows a close button (mobile overlay)
 export default function ResumePreview({ resumeData, beforeDownload, onDownloaded, onClose }) {
   const [html, setHtml] = useState('');
   const [loading, setLoading] = useState(false);
@@ -46,8 +46,8 @@ export default function ResumePreview({ resumeData, beforeDownload, onDownloaded
       await beforeDownload?.();
       const out = await downloadResumePdf(resumeData);
       if (out.printed) toast('Choose "Save as PDF" in the print dialog', { icon: '🖨️' });
-      else if (out.overflow) toast.error('Downloaded, but some content was cut off — shorten a few points to fit one page.', { duration: 6000 });
-      else { toast.success('PDF downloaded! Your resume is saved in My Resumes.'); downloaded = true; }
+      else if (out.overflow) toast.error('Downloaded, but some content was cut off. Shorten a few points so it fits on one page.', { duration: 6000 });
+      else { toast.success('PDF downloaded. Your resume is saved in My resumes.'); downloaded = true; }
     } catch (err) {
       toast.error(err.message);
     }
@@ -81,7 +81,7 @@ export default function ResumePreview({ resumeData, beforeDownload, onDownloaded
             type="button"
             onClick={handleDownload}
             disabled={downloading || !html}
-            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium bg-primary-500 text-white hover:bg-primary-600 transition-colors shadow-md shadow-primary-500/20 disabled:opacity-50"
+            className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-medium bg-primary-600 text-white hover:bg-primary-700 transition-colors disabled:opacity-50"
           >
             {downloading ? <Spinner className="h-3.5 w-3.5" /> : <HiOutlineDownload />}
             {downloading ? 'Preparing…' : 'Download PDF'}
@@ -96,7 +96,7 @@ export default function ResumePreview({ resumeData, beforeDownload, onDownloaded
 
       {error && html && (
         <div className="mb-2 shrink-0 flex items-center justify-between gap-2 rounded-lg bg-amber-50 border border-amber-200 px-3 py-1.5 text-xs text-amber-800" role="status">
-          <span className="flex items-center gap-1.5"><HiOutlineExclamation className="shrink-0" /> Preview couldn't refresh — showing your last version.</span>
+          <span className="flex items-center gap-1.5"><HiOutlineExclamation className="shrink-0" /> Preview couldn't refresh, so you're seeing your last version.</span>
           <button type="button" onClick={() => loadPreview(resumeData)} className="font-semibold shrink-0">Retry</button>
         </div>
       )}
@@ -104,7 +104,7 @@ export default function ResumePreview({ resumeData, beforeDownload, onDownloaded
       {fit && (fit.overflow ? (
         <div className="mb-2 shrink-0 flex items-start gap-2 rounded-lg bg-red-50 border border-red-200 px-3 py-1.5 text-xs text-red-700" role="status">
           <HiOutlineExclamation className="text-base shrink-0" />
-          Too much content for one page even at the smallest readable size. Remove or shorten a few bullet points — anything past the bottom edge will be cut off.
+          Too much content for one page even at the smallest readable size. Remove or shorten a few bullet points, because anything past the bottom edge will be cut off.
         </div>
       ) : fit.scale < 0.999 ? (
         <p className="mb-2 shrink-0 text-xs text-surface-500" role="status">

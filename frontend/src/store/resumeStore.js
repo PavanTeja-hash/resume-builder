@@ -76,7 +76,7 @@ const useResumeStore = create((set, get) => ({
       : {}));
   },
 
-  // Update nested personal info — accepts full object or (field, value) pair
+  // Update nested personal info; accepts full object or (field, value) pair
   updatePersonalInfo: (fieldOrObj, value) => {
     set((state) => {
       if (!state.currentResume) return {};

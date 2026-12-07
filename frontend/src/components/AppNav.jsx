@@ -11,7 +11,7 @@ export default function AppNav() {
   const links = [{ to: '/dashboard', label: 'My resumes', icon: HiOutlineDocumentText }];
 
   return (
-    <nav className="bg-white/90 backdrop-blur border-b border-surface-200 sticky top-0 z-30">
+    <nav className="bg-white border-b border-surface-200 sticky top-0 z-30">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <BrandMark to="/dashboard" />
         <div className="flex items-center gap-1 sm:gap-2">

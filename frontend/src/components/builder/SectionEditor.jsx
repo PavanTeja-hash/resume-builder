@@ -13,7 +13,7 @@ const DEGREE_GROUPS = [
 const ALL_DEGREES = DEGREE_GROUPS.flatMap((g) => g.options);
 const isSchool = (degree) => /10th|12th/i.test(degree || '');
 
-const inputCls = 'w-full px-3 py-2 rounded-lg border border-surface-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none text-sm bg-white disabled:bg-surface-100 disabled:text-surface-400';
+const inputCls = 'w-full px-3.5 py-2.5 rounded-lg border border-surface-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-base sm:text-sm bg-white disabled:bg-surface-100 disabled:text-surface-400';
 
 function DegreeSelect({ id, value, onChange }) {
   const known = !value || ALL_DEGREES.includes(value);
@@ -135,7 +135,7 @@ function EntryCard({ section, entry, index, fields, onChange, onRemove }) {
                             className={`${inputCls} resize-y`}
                           />
                         )}
-                        {f.hint && <p className="text-[11px] text-surface-400 mt-1">{f.hint}</p>}
+                        {f.hint && <p className="text-xs text-surface-400 mt-1">{f.hint}</p>}
                         {section === 'projects' && f.key === 'description' && (
                           <ProjectAssist entry={entry} onChange={(patch) => set(patch)} />
                         )}
@@ -163,7 +163,7 @@ function EntryCard({ section, entry, index, fields, onChange, onRemove }) {
   );
 }
 
-const BULLET_HINT = 'Write one point per line — each line becomes a bullet on your resume.';
+const BULLET_HINT = 'Write one point per line. Each line becomes a bullet on your resume.';
 
 const sectionConfigs = {
   education: {
@@ -176,7 +176,7 @@ const sectionConfigs = {
       {
         key: 'branch',
         label: (e) => (isSchool(e.degree) ? 'Board / Stream' : e.degree === 'Diploma' ? 'Branch' : 'Branch / Specialization'),
-        placeholder: (e) => (e.degree === '10th Standard' ? 'CBSE / ICSE / State Board' : e.degree === '12th Standard' ? 'MPC — State Board' : 'Computer Science and Engineering'),
+        placeholder: (e) => (e.degree === '10th Standard' ? 'CBSE / ICSE / State Board' : e.degree === '12th Standard' ? 'MPC, State Board' : 'Computer Science and Engineering'),
       },
       { key: 'scoreType', label: 'Score Type', type: 'select', options: ['CGPA', 'Percentage', 'GPA'] },
       { key: 'score', label: (e) => (e.scoreType === 'Percentage' ? 'Percentage' : e.scoreType || 'CGPA'), placeholder: (e) => (e.scoreType === 'Percentage' ? '92.4' : '8.5') },
@@ -194,7 +194,7 @@ const sectionConfigs = {
           ? 'School topper in Mathematics\nHead of the science club'
           : 'Relevant coursework: Data Structures, DBMS, Operating Systems\nClass representative for 2 years'),
         enhanceable: true,
-        hint: 'Coursework, honours, rank or positions held — one per line. Leave empty if none.',
+        hint: 'Coursework, honours, rank or positions held, one per line. Leave empty if none.',
       },
     ],
   },
@@ -239,7 +239,7 @@ const sectionConfigs = {
     addLabel: 'Add Achievement',
     emptyEntry: { title: '', description: '', date: '' },
     fields: [
-      { key: 'title', label: 'Achievement', placeholder: 'Winner — Smart India Hackathon 2025' },
+      { key: 'title', label: 'Achievement', placeholder: 'Winner, Smart India Hackathon 2025' },
       { key: 'date', label: 'Date', type: 'month' },
       { key: 'description', label: 'Details (optional)', type: 'textarea', rows: 2, fullWidth: true, placeholder: 'Led a team of 5 to build…', enhanceable: 'short' },
     ],

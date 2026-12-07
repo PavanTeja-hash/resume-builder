@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
-import { HiOutlineArrowLeft, HiOutlineSparkles, HiOutlineChevronDown, HiOutlineLightBulb, HiOutlineRefresh } from 'react-icons/hi';
+import { HiOutlineArrowLeft, HiOutlineChevronDown, HiOutlineLightBulb, HiOutlineRefresh } from 'react-icons/hi';
 import AppNav from '../components/AppNav';
 import Spinner from '../components/ui/Spinner';
 import EmptyState from '../components/ui/EmptyState';
@@ -34,7 +34,7 @@ export default function InterviewPrepPage() {
       setQuestions(res.data.questions);
       setOpen({});
       try { localStorage.setItem(`iq:${id}`, JSON.stringify(res.data.questions)); } catch { /* storage full */ }
-      toast.success('10 questions ready — tap one to see the answer hint');
+      toast.success('10 questions ready. Tap one to see the answer hint.');
     } catch (err) {
       toast.error(await errorMessage(err, 'Could not prepare questions'));
     }
@@ -46,19 +46,19 @@ export default function InterviewPrepPage() {
   return (
     <div className="min-h-screen bg-surface-50">
       <AppNav />
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
-        <Link to={`/builder/${id}`} className="inline-flex items-center gap-1.5 text-sm text-surface-500 hover:text-primary-600 mb-4">
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+        <Link to={`/builder/${id}`} className="inline-flex items-center gap-1.5 text-sm font-medium text-surface-600 hover:text-primary-700 mb-5">
           <HiOutlineArrowLeft /> Back to resume
         </Link>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-2xl font-bold text-surface-900">Interview prep</h1>
-            <p className="text-sm text-surface-500">
-              The 10 questions you're most likely to be asked{resume?.selectedRole ? ` for ${resume.selectedRole}` : ''} — based on your own projects and skills.
+            <h1 className="text-3xl sm:text-4xl text-surface-900">Interview prep</h1>
+            <p className="text-base text-surface-600 mt-2">
+              The 10 questions you're most likely to be asked{resume?.selectedRole ? ` for ${resume.selectedRole}` : ''}, based on your own projects and skills.
             </p>
           </div>
           {questions && (
-            <button type="button" onClick={generate} disabled={busy} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-white border border-surface-200 text-surface-700 hover:bg-surface-100 disabled:opacity-60 shrink-0">
+            <button type="button" onClick={generate} disabled={busy} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold bg-white border border-surface-300 text-surface-800 hover:bg-surface-100 transition-colors disabled:opacity-60 shrink-0">
               {busy ? <Spinner /> : <HiOutlineRefresh />} New set
             </button>
           )}
@@ -73,12 +73,12 @@ export default function InterviewPrepPage() {
             art="questions"
             title="Practise with your own resume"
             action={(
-              <button type="button" onClick={generate} disabled={busy || !resume} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-lg shadow-primary-500/25 disabled:opacity-60">
-                {busy ? <Spinner /> : <HiOutlineSparkles />} Generate my questions
+              <button type="button" onClick={generate} disabled={busy || !resume} className="inline-flex items-center gap-2 px-6 py-3 rounded-lg font-semibold bg-primary-600 hover:bg-primary-700 transition-colors text-white disabled:opacity-60">
+                {busy && <Spinner />} Generate my questions
               </button>
             )}
           >
-            AI reads your projects, internships and skills and asks what a campus interviewer would — with a short hint on how to answer each.
+            We read your projects, internships and skills and ask what a campus interviewer would, with a short hint on how to answer each.
           </EmptyState>
         ) : (
           <>
@@ -102,8 +102,8 @@ export default function InterviewPrepPage() {
                   >
                     <span className="w-7 h-7 rounded-full bg-surface-100 text-surface-600 text-xs font-bold flex items-center justify-center shrink-0">{q.i + 1}</span>
                     <span className="flex-1 min-w-0">
-                      <span className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-semibold mb-1 ${TYPE_TONE[q.type] || TYPE_TONE.Technical}`}>{q.type}</span>
-                      <span className="block text-sm font-medium text-surface-800">{q.q}</span>
+                      <span className={`inline-block px-2 py-0.5 rounded-md text-[11px] font-semibold mb-1 ${TYPE_TONE[q.type] || TYPE_TONE.Technical}`}>{q.type}</span>
+                      <span className="block text-base font-medium text-surface-900">{q.q}</span>
                     </span>
                     <HiOutlineChevronDown className={`mt-1 text-surface-400 transition-transform shrink-0 ${open[q.i] ? 'rotate-180' : ''}`} />
                   </button>

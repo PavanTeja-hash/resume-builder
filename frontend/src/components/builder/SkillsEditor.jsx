@@ -9,7 +9,7 @@ export default function SkillsEditor({
   suggestionGroups = [],
   label = 'Your Skills',
   placeholder = 'Type a skill and press Enter...',
-  emptyText = 'No skills added yet — tap a suggestion below or type your own',
+  emptyText = 'No skills added yet. Tap a suggestion below or type your own.',
 }) {
   const [input, setInput] = useState('');
   const list = Array.isArray(skills) ? skills : [];
@@ -74,14 +74,14 @@ export default function SkillsEditor({
             onBlur={() => { if (input.trim()) addFromInput(); }}
             placeholder={placeholder}
             aria-label={placeholder}
-            className="flex-1 px-4 py-2 rounded-xl border border-surface-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none text-sm"
+            className="flex-1 px-4 py-2 rounded-lg border border-surface-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-base sm:text-sm"
           />
           <button
             type="button"
             onClick={addFromInput}
             disabled={!input.trim()}
             aria-label="Add"
-            className="px-4 py-2 rounded-xl bg-primary-500 text-white text-sm font-medium hover:bg-primary-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 rounded-xl bg-primary-600 text-white text-sm font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <HiOutlinePlus />
           </button>
@@ -92,7 +92,7 @@ export default function SkillsEditor({
         <div key={g.label}>
           <div className="flex items-center justify-between mb-2">
             <p className={`text-xs font-semibold ${g.accent === 'ai' ? 'text-accent-500' : 'text-surface-500'}`}>
-              {g.label} <span className="font-normal text-surface-400">— tap to add</span>
+              {g.label} <span className="font-normal text-surface-500">(tap to add)</span>
             </p>
             {g.items.length > 1 && (
               <button type="button" onClick={() => addItems(g.items)} className="text-xs font-medium text-primary-600 hover:text-primary-700">

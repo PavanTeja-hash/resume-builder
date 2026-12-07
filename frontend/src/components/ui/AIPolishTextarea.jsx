@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
-import { HiOutlineSparkles, HiOutlineReply, HiOutlineMicrophone, HiOutlineStop } from 'react-icons/hi';
+import { HiOutlineReply, HiOutlineMicrophone, HiOutlineStop } from 'react-icons/hi';
 import useResumeStore from '../../store/resumeStore';
 import Spinner from './Spinner';
 
 const MIN_CHARS = 10;
 const getRecognition = () => (typeof window === 'undefined' ? null : window.SpeechRecognition || window.webkitSpeechRecognition || null);
 
-// A textarea with a small "Polish with AI" button in its corner, plus a mic
+// A textarea with a small "Enhance" button in its corner, plus a mic
 // button for speaking instead of typing (hidden where the browser can't do it).
 //   kind: 'bullets' (one point per line), 'summary' (paragraph) or 'short' (one line)
 // While AI works the box pulses and is read-only; afterwards Undo restores the original.
@@ -41,7 +41,7 @@ export default function AIPolishTextarea({ id, value = '', onChange, kind = 'bul
     };
     rec.onerror = (e) => {
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast.error('Allow microphone access in your browser to use voice typing');
-      else if (e.error !== 'aborted' && e.error !== 'no-speech') toast.error('Voice typing stopped — try again');
+      else if (e.error !== 'aborted' && e.error !== 'no-speech') toast.error('Voice typing stopped. Please try again.');
     };
     rec.onend = () => { setListening(false); recRef.current = null; };
     try {
@@ -58,19 +58,19 @@ export default function AIPolishTextarea({ id, value = '', onChange, kind = 'bul
 
   const polish = async () => {
     if (listening) stopVoice();
-    if (value.trim().length < MIN_CHARS) { toast.error(`Write at least ${MIN_CHARS} characters first, then polish`); return; }
+    if (value.trim().length < MIN_CHARS) { toast.error(`Write at least ${MIN_CHARS} characters first, then tap Enhance`); return; }
     setWorking(true);
     try {
       const enhanced = await enhanceBullet(value, kind);
       if (enhanced && enhanced.trim() !== value.trim()) {
         setOriginal(value);
         onChange(enhanced);
-        toast.success('Polished — tap Undo if you prefer your original');
+        toast.success('Done. Tap Undo if you prefer your original.');
       } else {
-        toast('Already looks good — no changes made');
+        toast('This already reads well, so nothing was changed.');
       }
     } catch (err) {
-      toast.error(err.response?.data?.error || 'Polishing failed. Try again.');
+      toast.error(err.response?.data?.error || 'Could not enhance this. Please try again.');
     }
     setWorking(false);
   };
@@ -89,9 +89,9 @@ export default function AIPolishTextarea({ id, value = '', onChange, kind = 'bul
         className={`${className} pb-10 ${working ? 'text-surface-400' : ''}`}
         {...props}
       />
-      {working && <div className="pointer-events-none absolute inset-0 rounded-lg bg-primary-100/40 animate-pulse" aria-hidden="true" />}
+      {working && <div className="pointer-events-none absolute inset-0 rounded-lg bg-surface-100/60 animate-pulse" aria-hidden="true" />}
       {listening && (
-        <span className="absolute top-2 right-2 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-50 text-red-600 text-[11px] font-medium" aria-live="polite">
+        <span className="absolute top-2 right-2 flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-red-50 text-red-600 text-xs font-medium" aria-live="polite">
           <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" /> Listening…
         </span>
       )}
@@ -100,7 +100,7 @@ export default function AIPolishTextarea({ id, value = '', onChange, kind = 'bul
           <button
             type="button"
             onClick={undo}
-            className="flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium bg-surface-100 text-surface-600 hover:bg-surface-200"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold bg-surface-100 text-surface-700 hover:bg-surface-200 transition-colors"
           >
             <HiOutlineReply /> Undo
           </button>
@@ -112,10 +112,10 @@ export default function AIPolishTextarea({ id, value = '', onChange, kind = 'bul
             disabled={working}
             aria-pressed={listening}
             aria-label={listening ? 'Stop voice typing' : 'Speak instead of typing'}
-            title={listening ? 'Stop voice typing' : 'Speak instead of typing (English – India)'}
+            title={listening ? 'Stop voice typing' : 'Speak instead of typing (English, India)'}
             data-voice-button
-            className={`flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium transition-colors ${
-              listening ? 'bg-red-500 text-white hover:bg-red-600' : 'bg-surface-100 text-surface-600 hover:bg-surface-200'
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+              listening ? 'bg-red-600 text-white hover:bg-red-700' : 'bg-surface-100 text-surface-700 hover:bg-surface-200'
             }`}
           >
             {listening ? <HiOutlineStop /> : <HiOutlineMicrophone />}
@@ -126,11 +126,11 @@ export default function AIPolishTextarea({ id, value = '', onChange, kind = 'bul
           type="button"
           onClick={polish}
           disabled={working}
-          title="Rewrite this in polished resume language — your facts stay the same"
-          className="flex items-center gap-1 px-2 py-1 rounded-md text-xs font-medium bg-primary-50 text-primary-600 hover:bg-primary-100 transition-colors disabled:cursor-wait"
+          title="Rewrite this in clearer resume language. Your facts stay the same."
+          className="flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold bg-primary-600 text-white hover:bg-primary-700 transition-colors disabled:cursor-wait"
         >
-          {working ? <Spinner className="h-3 w-3" /> : <HiOutlineSparkles />}
-          {working ? 'Polishing…' : 'Polish with AI'}
+          {working && <Spinner className="h-3 w-3" />}
+          {working ? 'Enhancing…' : 'Enhance'}
         </button>
       </div>
     </div>

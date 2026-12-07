@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 // script reports its scale via postMessage.
 //   fit="width"   (default) scales to the container's width; height follows.
 //   fit="contain" scales the whole page to fit inside the container's width
-//                 AND height, centered — the container must have a height.
+//                 AND height, centered; the container must have a height.
 export const A4_WIDTH = 794;
 export const A4_HEIGHT = 1123;
 

@@ -6,7 +6,7 @@ import useAuthStore from '../store/authStore';
 import Spinner from '../components/ui/Spinner';
 import { HiOutlineMail, HiOutlineLockClosed, HiOutlineUser, HiOutlineEye, HiOutlineEyeOff } from 'react-icons/hi';
 
-const inputCls = 'w-full pl-11 pr-4 py-3 rounded-xl border border-surface-200 bg-surface-50 focus:bg-white focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none transition-all text-sm';
+const inputCls = 'w-full pl-11 pr-4 py-3 rounded-lg border border-surface-300 bg-white focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none transition-colors text-base';
 const iconCls = 'absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-400 text-lg pointer-events-none';
 
 export default function SignupPage() {
@@ -27,7 +27,7 @@ export default function SignupPage() {
     }
     try {
       await signup({ fullName, email, password });
-      toast.success('Account created! Let\'s build your resume.');
+      toast.success('Account created. Let\'s start on your resume.');
       navigate('/dashboard');
     } catch (err) {
       toast.error(err.message);
@@ -35,20 +35,20 @@ export default function SignupPage() {
   };
 
   return (
-    <div className="min-h-screen animated-gradient flex items-center justify-center px-4 py-8">
+    <div className="min-h-screen bg-paper flex items-center justify-center px-4 py-8">
       <motion.div className="w-full max-w-md" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <Link to="/" className="flex items-center gap-2 justify-center mb-6">
-          <div className="w-10 h-10 rounded-xl bg-primary-500 flex items-center justify-center shadow-lg shadow-primary-500/25">
+          <div className="w-10 h-10 rounded-lg bg-surface-900 flex items-center justify-center">
             <span className="text-white font-bold text-lg">R</span>
           </div>
-          <span className="font-bold text-2xl text-surface-900">ResumeAI</span>
+          <span className="font-bold text-2xl tracking-tight text-surface-900">ResumeAI</span>
         </Link>
 
-        <div className="bg-white rounded-3xl shadow-xl p-6 sm:p-8 border border-surface-200/50">
-          <h1 className="text-2xl font-bold text-surface-900 mb-1">Create your account</h1>
-          <p className="text-surface-500 mb-6 text-sm">Build a job-ready resume in minutes.</p>
+        <div className="bg-white rounded-2xl shadow-sm p-6 sm:p-10 border border-surface-200">
+          <h1 className="text-3xl text-surface-900 mb-2">Create your account</h1>
+          <p className="text-surface-600 mb-8 text-base">Start your resume now. You can finish it later.</p>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label htmlFor="su-name" className="block text-sm font-medium text-surface-700 mb-1.5">Full name</label>
               <div className="relative">
@@ -83,10 +83,10 @@ export default function SignupPage() {
                   className={`${inputCls} ${mismatch ? 'border-red-300 focus:border-red-400 focus:ring-red-100' : ''}`} placeholder="Type it again" required minLength={6}
                   aria-invalid={mismatch} aria-describedby={mismatch ? 'su-pw2-err' : undefined} />
               </div>
-              {mismatch && <p id="su-pw2-err" className="text-xs text-red-600 mt-1.5">Passwords do not match.</p>}
+              {mismatch && <p id="su-pw2-err" className="text-sm text-red-600 mt-1.5">Passwords do not match.</p>}
             </div>
             <button type="submit" disabled={loading}
-              className="w-full py-3.5 bg-primary-500 text-white font-semibold rounded-xl hover:bg-primary-600 transition-all shadow-lg shadow-primary-500/25 disabled:opacity-50 flex items-center justify-center gap-2">
+              className="w-full py-3.5 bg-primary-600 text-white text-base font-semibold rounded-lg hover:bg-primary-700 transition-colors disabled:opacity-50 flex items-center justify-center gap-2">
               {loading && <Spinner />} {loading ? 'Creating account…' : 'Create account'}
             </button>
           </form>

@@ -6,8 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 const STORAGE_KEY = 'tour:builder:v1';
 
 const STEPS = [
-  { target: 'steps', title: 'Fill it in, one step at a time', body: 'Move through the sections here — you can jump to any step whenever you like.' },
-  { target: 'form', title: 'AI helps as you write', body: 'Type rough notes or tap Speak, then "Polish with AI" turns them into strong resume lines.' },
+  { target: 'steps', title: 'Fill it in, one step at a time', body: 'Move through the sections here. You can jump to any step whenever you like.' },
+  { target: 'form', title: 'Help as you write', body: 'Type rough notes or tap Speak, then tap Enhance to turn them into clear resume lines.' },
   { target: 'preview', title: 'Live preview + ATS score', body: 'See your one-page resume update as you type, and check your ATS score and job match.' },
   { target: 'save', title: 'Saved automatically', body: 'Drafts save as you go. Download the PDF from the preview when you are ready.' },
 ];
@@ -77,7 +77,7 @@ export default function OnboardingTour({ enabled = true }) {
       <div className="fixed inset-0 z-[70] pointer-events-none" aria-live="polite">
         {/* Spotlight ring around the target */}
         <motion.div
-          className="absolute rounded-xl ring-4 ring-primary-400/70 shadow-[0_0_0_9999px_rgba(15,23,42,0.45)]"
+          className="absolute rounded-xl ring-4 ring-primary-400/70 shadow-[0_0_0_9999px_rgba(17,21,29,0.5)]"
           animate={{ top: rect.top - 4, left: rect.left - 4, width: rect.width + 8, height: Math.min(rect.height + 8, window.innerHeight - rect.top) }}
           transition={{ type: 'spring', damping: 28, stiffness: 260 }}
         />
@@ -90,7 +90,7 @@ export default function OnboardingTour({ enabled = true }) {
           className="absolute pointer-events-auto bg-white rounded-2xl shadow-2xl p-4 border border-surface-200"
           style={{ top, left, width: W }}
         >
-          <p className="text-[11px] font-semibold text-primary-600 mb-1">Quick tour · {i + 1} of {visibleSteps.length}</p>
+          <p className="text-xs font-semibold text-primary-600 mb-1">Quick tour · {i + 1} of {visibleSteps.length}</p>
           <p className="font-semibold text-surface-900 text-sm">{step.title}</p>
           <p className="text-sm text-surface-600 mt-1">{step.body}</p>
           <div className="flex items-center justify-between mt-3">
@@ -103,7 +103,7 @@ export default function OnboardingTour({ enabled = true }) {
                 type="button"
                 autoFocus
                 onClick={() => (last ? finish() : setI(i + 1))}
-                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-500 text-white hover:bg-primary-600"
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-600 text-white hover:bg-primary-700"
               >
                 {last ? 'Got it' : 'Next'}
               </button>

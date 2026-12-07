@@ -20,7 +20,7 @@ export default function ShareDialog({ open, onClose }) {
       const res = await resumeAPI.share(resume.id, !isPublic);
       // Not resume content, so don't mark the draft dirty
       useResumeStore.setState((s) => ({ currentResume: { ...s.currentResume, isPublic: res.data.isPublic, shareSlug: res.data.shareSlug } }));
-      toast.success(res.data.isPublic ? 'Link is on — anyone with it can view your resume' : 'Link turned off — it no longer works');
+      toast.success(res.data.isPublic ? 'Link is on. Anyone with it can view your resume.' : 'Link turned off. It no longer works.');
     } catch (err) {
       toast.error(await errorMessage(err, 'Could not update sharing'));
     }
@@ -32,7 +32,7 @@ export default function ShareDialog({ open, onClose }) {
       await navigator.clipboard.writeText(link);
       toast.success('Link copied');
     } catch {
-      toast.error('Could not copy — select the link and copy it manually');
+      toast.error('Could not copy. Select the link and copy it yourself.');
     }
   };
 
@@ -73,7 +73,7 @@ export default function ShareDialog({ open, onClose }) {
           <>
             <div className="flex gap-2">
               <input readOnly value={link} aria-label="Share link" onFocus={(e) => e.target.select()} className="flex-1 min-w-0 px-3 py-2 rounded-lg border border-surface-200 bg-surface-50 text-sm text-surface-700" />
-              <button type="button" onClick={copy} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-primary-500 text-white hover:bg-primary-600 shrink-0">
+              <button type="button" onClick={copy} className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-primary-600 text-white hover:bg-primary-700 shrink-0">
                 <HiOutlineClipboardCopy /> Copy
               </button>
             </div>

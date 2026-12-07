@@ -85,11 +85,11 @@ const aiLimiter = rateLimit({
   message: { error: 'AI rate limit reached. Please wait a moment.' },
 });
 app.use('/api/ai/generate', aiLimiter);
-// "Polish with AI" sits on every text field, so it gets its own, larger allowance
+// "Enhance" sits on every text field, so it gets its own, larger allowance
 app.use('/api/ai/enhance', rateLimit({
   windowMs: 60 * 1000,
   max: 30,
-  message: { error: 'Too many polish requests. Please wait a moment.' },
+  message: { error: 'Too many Enhance requests. Please wait a moment.' },
 }));
 app.use('/api/ai/project-description', aiLimiter);
 app.use('/api/ai/suggest-skills', aiLimiter);

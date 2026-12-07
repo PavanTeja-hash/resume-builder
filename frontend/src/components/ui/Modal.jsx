@@ -8,7 +8,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
   const panelRef = useRef(null);
   const lastFocus = useRef(null);
   // Callers usually pass an inline onClose; keep it in a ref so the focus effect
-  // runs only when the dialog opens — not on every keystroke inside it.
+  // runs only when the dialog opens, not on every keystroke inside it.
   const onCloseRef = useRef(onClose);
   useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
 
@@ -43,7 +43,7 @@ export default function Modal({ open, onClose, title, children, footer, size = '
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-surface-900/60 backdrop-blur-sm sm:p-4"
+          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-surface-900/60 sm:p-4"
           initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
           onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
@@ -55,16 +55,16 @@ export default function Modal({ open, onClose, title, children, footer, size = '
             tabIndex={-1}
             initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }}
             transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-            className={`w-full ${width} bg-white rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[92vh] flex flex-col outline-none`}
+            className={`w-full ${width} bg-white rounded-t-2xl sm:rounded-2xl shadow-xl max-h-[92vh] flex flex-col outline-none`}
           >
-            <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-surface-100">
-              <h2 className="font-semibold text-surface-900">{title}</h2>
+            <div className="flex items-center justify-between gap-3 px-6 py-4 border-b border-surface-200">
+              <h2 className="text-xl text-surface-900">{title}</h2>
               <button type="button" data-close onClick={onClose} aria-label="Close" className="p-1.5 rounded-lg text-surface-500 hover:bg-surface-100">
                 <HiOutlineX />
               </button>
             </div>
-            <div className="px-5 py-4 overflow-y-auto">{children}</div>
-            {footer && <div className="px-5 py-3 border-t border-surface-100 flex flex-wrap justify-end gap-2">{footer}</div>}
+            <div className="px-6 py-5 overflow-y-auto">{children}</div>
+            {footer && <div className="px-6 py-4 border-t border-surface-200 flex flex-wrap justify-end gap-2">{footer}</div>}
           </motion.div>
         </motion.div>
       )}

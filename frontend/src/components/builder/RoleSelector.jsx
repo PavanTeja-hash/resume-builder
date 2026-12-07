@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { aiAPI } from '../../services/api';
-import { HiOutlineBriefcase, HiOutlineSparkles, HiOutlineCheck, HiOutlinePlus } from 'react-icons/hi';
+import { HiOutlineBriefcase, HiOutlineCheck, HiOutlinePlus } from 'react-icons/hi';
 import Spinner from '../ui/Spinner';
 
 const getName = (r) => r.title || r.role || '';
@@ -55,7 +55,7 @@ export default function RoleSelector({ selectedRole, skills = [], onRoleChange, 
           placeholder="Search roles..."
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-full px-4 py-2.5 rounded-xl border border-surface-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none text-sm mb-3"
+          className="w-full px-4 py-2.5 rounded-lg border border-surface-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-base sm:text-sm mb-3"
         />
         {loadingRoles ? (
           <div className="flex justify-center py-8"><Spinner className="h-6 w-6 text-primary-500" /></div>
@@ -76,7 +76,7 @@ export default function RoleSelector({ selectedRole, skills = [], onRoleChange, 
                         onClick={() => onRoleChange(active ? '' : name)}
                         className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
                           active
-                            ? 'bg-primary-500 text-white shadow-md shadow-primary-500/25'
+                            ? 'bg-primary-600 text-white'
                             : 'bg-surface-100 text-surface-600 hover:bg-surface-200'
                         }`}
                       >
@@ -101,7 +101,6 @@ export default function RoleSelector({ selectedRole, skills = [], onRoleChange, 
           <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}>
             <div className="flex items-center justify-between mb-2">
               <label className="text-sm font-semibold text-surface-700">
-                <HiOutlineSparkles className="inline mr-1.5 text-primary-500" />
                 Skills for {selectedRole}
                 <span className="ml-2 text-xs font-normal text-surface-400">{selectedCount}/{roleSkills.length} added to your resume</span>
               </label>

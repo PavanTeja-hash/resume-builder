@@ -69,7 +69,7 @@ export default function ImportDialog({ open, onClose }) {
     try {
       let id;
       if (target === 'new') {
-        const created = await resumeAPI.create({ title: `Imported – ${data.personalInfo?.fullName || fileName.replace(/\.pdf$/i, '')}`.slice(0, 120) });
+        const created = await resumeAPI.create({ title: `Imported: ${data.personalInfo?.fullName || fileName.replace(/\.pdf$/i, '')}`.slice(0, 120) });
         const { next } = mergeImported(emptyResume(), data, sections);
         await resumeAPI.update(created.data.resume.id, pickContent(next));
         id = created.data.resume.id;
@@ -78,12 +78,12 @@ export default function ImportDialog({ open, onClose }) {
         const { next, changes } = mergeImported(current, data, sections);
         await resumeAPI.update(target, pickContent(next));
         id = target;
-        toast.success(changes.length ? `Added: ${changes.map((c) => c.split(' (')[0]).join(', ')}` : 'Nothing new to add — your resume already had all of it');
+        toast.success(changes.length ? `Added: ${changes.map((c) => c.split(' (')[0]).join(', ')}` : 'Nothing new to add. Your resume already had all of it.');
       }
       fetchResumes();
       reset();
       onClose();
-      toast.success('Import saved — review it in the builder');
+      toast.success('Import saved. Review it in the builder.');
       navigate(`/builder/${id}`);
     } catch (err) {
       toast.error(await errorMessage(err, 'Could not save the import'));
@@ -100,7 +100,7 @@ export default function ImportDialog({ open, onClose }) {
       footer={data && (
         <>
           <button type="button" onClick={reset} disabled={busy} className="px-4 py-2 rounded-lg text-sm font-medium text-surface-600 hover:bg-surface-100">Choose another file</button>
-          <button type="button" onClick={confirm} disabled={busy || !sections.length} className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-primary-500 text-white hover:bg-primary-600 disabled:opacity-60">
+          <button type="button" onClick={confirm} disabled={busy || !sections.length} className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-60">
             {busy && <Spinner />} {target === 'new' ? 'Create resume' : 'Merge into resume'}
           </button>
         </>
@@ -120,7 +120,7 @@ export default function ImportDialog({ open, onClose }) {
               <>
                 <Spinner className="h-8 w-8 text-primary-500" />
                 <span className="text-sm font-medium text-surface-700">Reading {fileName}…</span>
-                <span className="text-xs text-surface-400">AI is sorting it into sections — a few seconds</span>
+                <span className="text-xs text-surface-400">Sorting it into sections. This takes a few seconds.</span>
               </>
             ) : (
               <>
@@ -136,7 +136,7 @@ export default function ImportDialog({ open, onClose }) {
       ) : (
         <div className="space-y-4">
           <p className="flex items-center gap-2 text-sm text-surface-700">
-            <HiOutlineDocumentText className="text-primary-500" /> Found in <strong className="truncate">{fileName}</strong> — untick anything you don't want:
+            <HiOutlineDocumentText className="text-primary-500" /> Found in <strong className="truncate">{fileName}</strong>. Untick anything you don't want:
           </p>
           <ul className="space-y-1.5">
             {IMPORT_SECTIONS.filter((k) => preview(data, k)).map((k) => (
@@ -164,7 +164,7 @@ export default function ImportDialog({ open, onClose }) {
             </select>
           </div>
           <p className="flex items-start gap-1.5 text-xs text-surface-500">
-            <HiOutlineCheckCircle className="text-emerald-500 mt-0.5 shrink-0" /> Merging only fills gaps and adds new entries — nothing you've written is overwritten.
+            <HiOutlineCheckCircle className="text-emerald-500 mt-0.5 shrink-0" /> Merging only fills gaps and adds new entries. Nothing you've written is overwritten.
           </p>
         </div>
       )}

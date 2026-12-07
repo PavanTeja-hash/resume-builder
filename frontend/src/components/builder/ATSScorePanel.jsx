@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiOutlineLightBulb, HiOutlineCheckCircle, HiOutlineXCircle, HiOutlineChevronDown, HiOutlineSparkles } from 'react-icons/hi';
+import { HiOutlineLightBulb, HiOutlineCheckCircle, HiOutlineXCircle, HiOutlineChevronDown } from 'react-icons/hi';
 import { aiAPI } from '../../services/api';
 import { computeATSScore, matchJobDescription } from '../../utils/atsScore';
 
 // Live ATS score + job-description match. Usage: <ATSScorePanel resume={currentResume} />
-// onTailor(jd): optional — shows "Tailor my resume" in the "Match a job" tab.
+// onTailor(jd): optional, shows "Tailor my resume" in the "Match a job" tab.
 export default function ATSScorePanel({ resume, compact = false, onTailor }) {
   const [tab, setTab] = useState('score');
   const [open, setOpen] = useState(!compact);
@@ -30,7 +30,7 @@ export default function ATSScorePanel({ resume, compact = false, onTailor }) {
   const match = useMemo(() => matchJobDescription(resume, jd), [resume, jd]);
 
   const shown = tab === 'score' ? ats.score : match.score;
-  const color = shown >= 85 ? '#10b981' : shown >= 70 ? '#6366f1' : shown >= 50 ? '#f59e0b' : '#ef4444';
+  const color = shown >= 85 ? '#10b981' : shown >= 70 ? '#1f4bd1' : shown >= 50 ? '#f59e0b' : '#ef4444';
   const R = 34, C = 2 * Math.PI * R;
 
   return (
@@ -45,7 +45,7 @@ export default function ATSScorePanel({ resume, compact = false, onTailor }) {
             transition={{ type: 'spring', stiffness: 60, damping: 15 }}
           />
           <text x="42" y="42" transform="rotate(90 42 42)" textAnchor="middle" dominantBaseline="central"
-            fontSize="20" fontWeight="700" fill="#0f172a">{shown}</text>
+            fontSize="20" fontWeight="700" fill="#11151d">{shown}</text>
         </svg>
         <div className="flex-1 min-w-0">
           <p className="text-xs font-semibold uppercase tracking-wider text-surface-400">
@@ -56,7 +56,7 @@ export default function ATSScorePanel({ resume, compact = false, onTailor }) {
           </p>
           <p className="text-xs text-surface-500 truncate">
             {tab === 'score'
-              ? (ats.tips[0] || 'Looking great — your resume is ATS ready.')
+              ? (ats.tips[0] || 'Looks good. Your resume is ready for ATS.')
               : match.missing.length ? `${match.missing.length} keywords missing` : 'Checks your resume against a specific job'}
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function ATSScorePanel({ resume, compact = false, onTailor }) {
                     onChange={(e) => setJd(e.target.value)}
                     rows={5}
                     placeholder="Paste the job description from the placement drive, LinkedIn or Naukri…"
-                    className="w-full px-3 py-2 rounded-xl border border-surface-200 focus:border-primary-400 focus:ring-2 focus:ring-primary-100 outline-none text-sm resize-y"
+                    className="w-full px-3.5 py-2.5 rounded-lg border border-surface-300 focus:border-primary-500 focus:ring-2 focus:ring-primary-100 outline-none text-base sm:text-sm resize-y"
                   />
                   {jd.trim().length >= 30 && (
                     <>
@@ -124,7 +124,7 @@ export default function ATSScorePanel({ resume, compact = false, onTailor }) {
                           </div>
                           <p className="flex gap-1.5 text-xs text-surface-500 mt-2">
                             <HiOutlineLightBulb className="shrink-0 mt-0.5 text-amber-500" />
-                            Add these to your skills or project bullets — but only ones you actually know. Interviewers will ask.
+                            Add these to your skills or project bullets, but only the ones you actually know. Interviewers will ask about them.
                           </p>
                         </div>
                       )}
@@ -133,11 +133,11 @@ export default function ATSScorePanel({ resume, compact = false, onTailor }) {
                           <button
                             type="button"
                             onClick={() => onTailor(jd)}
-                            className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-md shadow-primary-500/20 hover:shadow-primary-500/40 transition-shadow"
+                            className="w-full flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold bg-primary-600 hover:bg-primary-700 transition-colors text-white"
                           >
-                            <HiOutlineSparkles /> Tailor my resume
+                            Tailor my resume
                           </button>
-                          <p className="text-[11px] text-surface-500 mt-1.5 text-center">
+                          <p className="text-xs text-surface-500 mt-1.5 text-center">
                             Makes a new copy worded for this job. Your original stays as it is, and no new skills are added.
                           </p>
                         </div>

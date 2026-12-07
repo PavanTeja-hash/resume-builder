@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
-import { HiOutlineSparkles } from 'react-icons/hi';
 import { aiAPI } from '../../services/api';
 import useResumeStore from '../../store/resumeStore';
 import SkillsEditor from './SkillsEditor';
@@ -63,8 +62,8 @@ export default function SkillsStep() {
         suggestedSkillsProvider: res.data.provider || 'fallback',
       });
       if (!silent) {
-        if (res.data.provider === 'fallback') toast('AI is busy right now — showing standard suggestions instead. Try again in a minute.');
-        else toast.success(suggested.length ? `${suggested.length} skill suggestions ready — tap to add` : 'No new skills to suggest right now');
+        if (res.data.provider === 'fallback') toast('Suggestions are busy right now, so here is a standard list. Try again in a minute.');
+        else toast.success(suggested.length ? `${suggested.length} skill suggestions ready. Tap one to add it.` : 'No new skills to suggest right now');
       }
     } catch (err) {
       if (!silent) toast.error(err.response?.data?.error || 'Could not get AI suggestions');
@@ -106,9 +105,9 @@ export default function SkillsStep() {
           type="button"
           onClick={() => fetchAISuggestions()}
           disabled={aiLoading}
-          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-primary-500 to-accent-500 text-white disabled:opacity-60"
+          className="shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-primary-600 hover:bg-primary-700 transition-colors text-white disabled:opacity-60"
         >
-          {aiLoading ? <Spinner className="h-3.5 w-3.5" /> : <HiOutlineSparkles />}
+          {aiLoading && <Spinner className="h-3.5 w-3.5" />}
           {aiLoading ? 'Finding skills…' : aiSkills.length ? 'Refresh AI suggestions' : 'Suggest skills with AI'}
         </button>
       </div>

@@ -140,7 +140,7 @@ function describe(label, added, updated) {
 }
 
 // fillOnly (used by PDF import): an entry that already exists only gets its EMPTY
-// fields filled — its bullets and tech stack are left exactly as the student wrote them.
+// fields filled; its bullets and tech stack are left exactly as the student wrote them.
 export function mergeAIContent(resume, gen, { fillOnly = false } = {}) {
   const next = {
     ...resume,

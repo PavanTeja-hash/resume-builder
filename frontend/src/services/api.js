@@ -23,7 +23,7 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle 401 — auto logout
+// Handle 401: auto logout
 api.interceptors.response.use(
   (res) => {
     // Log which AI provider answered (groq / gemini / fallback) in the browser console

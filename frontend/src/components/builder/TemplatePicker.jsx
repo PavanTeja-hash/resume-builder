@@ -31,7 +31,7 @@ function PreviewModal({ template, isSelected, onSelect, onClose }) {
   return (
     <motion.div
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-surface-900/70 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-surface-900/70 flex items-center justify-center p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -65,7 +65,7 @@ function PreviewModal({ template, isSelected, onSelect, onClose }) {
             <button
               type="button"
               onClick={() => { onSelect(template.id); onClose(); }}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-500 text-white hover:bg-primary-600"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary-600 text-white hover:bg-primary-700"
             >
               {isSelected ? 'Selected ✓' : 'Use this template'}
             </button>
@@ -94,7 +94,7 @@ function TemplateCard({ template, html, isSelected, onOpen }) {
       onClick={onOpen}
       aria-label={`Preview ${template.name} template`}
       className={`group relative rounded-xl overflow-hidden border-2 transition-all text-left bg-white ${
-        isSelected ? 'border-primary-500 shadow-lg shadow-primary-500/20' : 'border-surface-200 hover:border-primary-300 hover:shadow-md'
+        isSelected ? 'border-primary-500' : 'border-surface-200 hover:border-primary-300 hover:shadow-md'
       }`}
     >
       {html ? (
@@ -108,13 +108,13 @@ function TemplateCard({ template, html, isSelected, onOpen }) {
         </span>
       </div>
       {isSelected && (
-        <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-primary-500 flex items-center justify-center shadow">
+        <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-primary-600 flex items-center justify-center shadow">
           <HiOutlineCheck className="text-white text-sm" />
         </div>
       )}
       <div className="px-3 py-2 bg-surface-50 border-t border-surface-100 relative">
         <p className="text-xs font-semibold text-surface-800 truncate">{template.name}</p>
-        <p className="text-[10px] text-surface-400 truncate">{(template.tags || []).join(' · ') || template.description}</p>
+        <p className="text-[11px] text-surface-400 truncate">{(template.tags || []).join(' · ') || template.description}</p>
       </div>
     </motion.button>
   );
@@ -146,7 +146,7 @@ export default function TemplatePicker({ selectedTemplate, onSelect }) {
         <HiOutlineTemplate className="inline mr-1.5 text-primary-500" />
         Choose a Template
       </label>
-      <p className="text-xs text-surface-400 mb-4">Click any template to see a full-size sample — and how it looks with your own details.</p>
+      <p className="text-xs text-surface-400 mb-4">Click any template to see a full size sample and how it looks with your own details.</p>
       {error && <p className="text-sm text-red-500">{error}</p>}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         {templates.map((t) => (

@@ -43,9 +43,9 @@ function App() {
         containerStyle={{ top: 16 }}
         toastOptions={{
           duration: 3500,
-          style: { background: '#1e293b', color: '#f1f5f9', borderRadius: '12px', fontSize: '14px', maxWidth: '92vw' },
-          success: { iconTheme: { primary: '#10b981', secondary: '#f1f5f9' } },
-          error: { duration: 5000, iconTheme: { primary: '#f87171', secondary: '#1e293b' } },
+          style: { background: '#11151d', color: '#f6f7f8', borderRadius: '10px', fontSize: '15px', lineHeight: 1.5, padding: '10px 14px', maxWidth: '92vw' },
+          success: { iconTheme: { primary: '#10b981', secondary: '#f6f7f8' } },
+          error: { duration: 5000, iconTheme: { primary: '#f87171', secondary: '#11151d' } },
         }}
       />
       <Suspense fallback={<PageFallback />}>

@@ -3,14 +3,14 @@ import { HiOutlineLightBulb, HiOutlinePlus } from 'react-icons/hi';
 import useResumeStore from '../../store/resumeStore';
 
 // Shown when Experience is empty: most students have no internship yet, and
-// that's fine — these count too. One tap adds a ready-to-fill entry.
+// that's fine; these count too. One tap adds a ready to fill entry.
 const IDEAS = [
   {
     key: 'hackathon',
     label: 'Hackathon',
-    desc: 'Built something in 24–48 hours? That is real project work.',
+    desc: 'Built something in 24 to 48 hours? That is real project work.',
     to: 'projects',
-    entry: { title: 'Hackathon project — ', techStack: '', link: '', description: 'Built … in 24 hours at … with a team of …\nPlaced … / presented to judges' },
+    entry: { title: 'Hackathon project: ', techStack: '', link: '', description: 'Built … in 24 hours at … with a team of …\nPlaced … / presented to judges' },
   },
   {
     key: 'club',
@@ -29,9 +29,9 @@ const IDEAS = [
   {
     key: 'course',
     label: 'Coursework / mini project',
-    desc: 'Lab or semester projects count — describe what you built.',
+    desc: 'Lab or semester projects count. Describe what you built.',
     to: 'projects',
-    entry: { title: 'Mini project — ', techStack: '', link: '', description: 'Built … using … as part of the … course' },
+    entry: { title: 'Mini project: ', techStack: '', link: '', description: 'Built … using … as part of the … course' },
   },
 ];
 
@@ -41,17 +41,17 @@ export default function NoExperienceCard({ onGoTo }) {
   const add = (idea) => {
     const r = useResumeStore.getState().currentResume;
     updateField(idea.to, [...(r[idea.to] || []), { ...idea.entry }]);
-    toast.success(`Added to ${idea.to === 'projects' ? 'Projects' : 'Achievements'} — fill in the blanks (…)`);
+    toast.success(`Added to ${idea.to === 'projects' ? 'Projects' : 'Achievements'}. Fill in the blanks (…)`);
     onGoTo?.(idea.to === 'projects' ? 'projects' : 'extras');
   };
 
   return (
-    <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 mb-4" data-testid="no-experience-card">
+    <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 mb-5" data-testid="no-experience-card">
       <p className="flex items-center gap-2 text-sm font-semibold text-amber-900">
         <HiOutlineLightBulb className="text-lg text-amber-500" /> No internship yet? That's completely normal.
       </p>
       <p className="text-xs text-amber-900/70 mt-1 mb-3">
-        Recruiters hiring freshers look for proof you can build and lead. These count — tap one to add it to your resume:
+        Recruiters hiring freshers look for proof you can build and lead. These count. Tap one to add it to your resume:
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {IDEAS.map((idea) => (
@@ -63,7 +63,7 @@ export default function NoExperienceCard({ onGoTo }) {
           >
             <span className="flex items-center justify-between gap-2 text-sm font-medium text-surface-800">
               {idea.label}
-              <span className="flex items-center gap-0.5 text-[11px] font-semibold text-amber-700 whitespace-nowrap">
+              <span className="flex items-center gap-0.5 text-xs font-semibold text-amber-700 whitespace-nowrap">
                 <HiOutlinePlus /> {idea.to === 'projects' ? 'Add as project' : 'Add as achievement'}
               </span>
             </span>

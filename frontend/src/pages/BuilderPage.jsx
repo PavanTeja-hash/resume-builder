@@ -21,15 +21,15 @@ import OnboardingTour from '../components/builder/OnboardingTour';
 import { toList } from '../utils/resumeData';
 import {
   HiOutlineChevronLeft, HiOutlineChevronRight, HiOutlineSave, HiOutlineEye, HiOutlineEyeOff,
-  HiOutlineArrowLeft, HiOutlineSparkles, HiOutlineUser, HiOutlineAcademicCap, HiOutlineBriefcase,
+  HiOutlineArrowLeft, HiOutlineFlag, HiOutlineUser, HiOutlineAcademicCap, HiOutlineBriefcase,
   HiOutlineCode, HiOutlineBadgeCheck, HiOutlineStar, HiOutlineTemplate, HiOutlineLightningBolt,
   HiOutlineCheck, HiOutlineShare, HiOutlineDotsVertical, HiOutlineMail, HiOutlineChatAlt2,
 } from 'react-icons/hi';
 
 const steps = [
-  { id: 'role', label: 'Target Role', icon: HiOutlineSparkles, desc: 'Select your target job role to get relevant skill suggestions' },
+  { id: 'role', label: 'Target Role', icon: HiOutlineFlag, desc: 'Select your target job role to get relevant skill suggestions' },
   { id: 'personal', label: 'Personal Info', icon: HiOutlineUser, desc: 'Your contact information and professional summary' },
-  { id: 'education', label: 'Education', icon: HiOutlineAcademicCap, desc: 'Degree, diploma, 12th and 10th — most recent first' },
+  { id: 'education', label: 'Education', icon: HiOutlineAcademicCap, desc: 'Degree, diploma, 12th and 10th, most recent first' },
   { id: 'experience', label: 'Experience', icon: HiOutlineBriefcase, desc: 'Internships, part-time jobs and work experience' },
   { id: 'projects', label: 'Projects', icon: HiOutlineCode, desc: 'Showcase your personal and academic projects' },
   { id: 'skills', label: 'Skills', icon: HiOutlineStar, desc: 'Tap suggestions to add them, or type your own' },
@@ -81,7 +81,7 @@ export default function BuilderPage() {
       if (!quiet) toast.success('Resume saved!');
       return true;
     } catch {
-      toast.error('Could not save — check your connection and try again');
+      toast.error('Could not save. Check your connection and try again.');
       return false;
     }
   };
@@ -119,7 +119,7 @@ export default function BuilderPage() {
     try {
       await saveResume();
     } catch {
-      throw new Error('Could not save your latest changes — check your connection and try again.');
+      throw new Error('Could not save your latest changes. Check your connection and try again.');
     }
   };
 
@@ -254,7 +254,7 @@ export default function BuilderPage() {
               value={currentResume.title || ''}
               onChange={(e) => updateField('title', e.target.value)}
               aria-label="Resume title"
-              className="text-sm font-semibold text-surface-900 bg-transparent border-none outline-none focus:bg-surface-50 px-2 py-1 rounded-lg transition-colors w-24 min-[400px]:w-36 sm:w-56"
+              className="text-base sm:text-sm font-semibold text-surface-900 bg-transparent border-none outline-none focus:bg-surface-100 px-2 py-1 rounded-lg transition-colors w-24 min-[400px]:w-36 sm:w-56"
               placeholder="Resume title..."
             />
             <span className={`hidden md:flex items-center gap-1 text-xs ${dirty ? 'text-amber-600' : 'text-surface-400'}`} aria-live="polite">
@@ -310,7 +310,7 @@ export default function BuilderPage() {
               onClick={() => handleSave()}
               disabled={saving}
               data-tour="save"
-              className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium bg-primary-500 text-white hover:bg-primary-600 transition-colors shadow-md shadow-primary-500/20 disabled:opacity-50"
+              className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-sm font-medium bg-primary-600 text-white hover:bg-primary-700 transition-colors disabled:opacity-50"
             >
               {saving ? <Spinner /> : <HiOutlineSave />}
               Save
@@ -333,8 +333,8 @@ export default function BuilderPage() {
                     type="button"
                     onClick={() => setStep(i)}
                     aria-current={i === step ? 'step' : undefined}
-                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
-                      i === step ? 'bg-primary-100 text-primary-700' : i < step ? 'text-primary-500 hover:bg-surface-50' : 'text-surface-400 hover:bg-surface-50'
+                    className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors whitespace-nowrap ${
+                      i === step ? 'bg-primary-50 text-primary-700 ring-1 ring-primary-200' : i < step ? 'text-primary-600 hover:bg-surface-100' : 'text-surface-500 hover:bg-surface-100'
                     }`}
                   >
                     <Icon className="text-sm" />
@@ -347,7 +347,7 @@ export default function BuilderPage() {
           </div>
 
           {/* Form content */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-6" data-tour="form">
+          <div className="flex-1 overflow-y-auto px-4 py-6 sm:p-8" data-tour="form">
             <div className="max-w-2xl mx-auto">
               {!wide && (
                 <div className="mb-5">
@@ -356,8 +356,8 @@ export default function BuilderPage() {
               )}
               <AnimatePresence mode="wait">
                 <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.2 }}>
-                  <h2 className="text-lg font-bold text-surface-900 mb-1">{steps[step].label}</h2>
-                  <p className="text-sm text-surface-400 mb-6">{steps[step].desc}</p>
+                  <h2 className="text-2xl sm:text-3xl text-surface-900 mb-2">{steps[step].label}</h2>
+                  <p className="text-base text-surface-600 mb-8">{steps[step].desc}</p>
                   {renderStepContent()}
                 </motion.div>
               </AnimatePresence>
@@ -370,7 +370,7 @@ export default function BuilderPage() {
               type="button"
               onClick={() => setStep(Math.max(0, step - 1))}
               disabled={step === 0}
-              className="flex items-center gap-1 px-4 py-2 rounded-xl text-sm font-medium text-surface-600 hover:bg-surface-100 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+              className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-semibold text-surface-600 hover:bg-surface-100 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
             >
               <HiOutlineChevronLeft /> Back
             </button>
@@ -380,7 +380,7 @@ export default function BuilderPage() {
                   key={s.id}
                   type="button"
                   aria-label={`Go to ${s.label}`}
-                  className={`w-2 h-2 rounded-full transition-colors ${i === step ? 'bg-primary-500' : i < step ? 'bg-primary-200' : 'bg-surface-200'}`}
+                  className={`w-2 h-2 rounded-full transition-colors ${i === step ? 'bg-primary-600' : i < step ? 'bg-primary-200' : 'bg-surface-200'}`}
                   onClick={() => setStep(i)}
                 />
               ))}
@@ -389,7 +389,7 @@ export default function BuilderPage() {
               <button
                 type="button"
                 onClick={() => setStep(step + 1)}
-                className="flex items-center gap-1 px-4 py-2 rounded-xl text-sm font-medium bg-primary-500 text-white hover:bg-primary-600 transition-colors shadow-md shadow-primary-500/20"
+                className="flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-semibold bg-primary-600 text-white hover:bg-primary-700 transition-colors"
               >
                 Next <HiOutlineChevronRight />
               </button>
@@ -398,7 +398,7 @@ export default function BuilderPage() {
                 whileTap={{ scale: 0.95 }}
                 type="button"
                 onClick={handleFinish}
-                className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-sm font-medium bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-lg shadow-primary-500/25"
+                className="flex items-center gap-1.5 px-5 py-2 rounded-lg text-sm font-semibold bg-primary-600 hover:bg-primary-700 transition-colors text-white"
               >
                 <HiOutlineSave /> Save & Finish
               </motion.button>
