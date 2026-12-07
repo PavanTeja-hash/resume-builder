@@ -24,7 +24,6 @@ Deploy the backend first, because the frontend build needs its URL.
 | `NODE_ENV` | yes | `production` |
 | `GROQ_API_KEY` | recommended | Groq key (primary AI) |
 | `GEMINI_API_KEY` | recommended | Gemini key (AI fallback) |
-| `TPO_INVITE_CODE` | for TPOs | Code placement officers enter at sign-up. Empty = TPO sign-up disabled. |
 | `GROQ_MODEL` | no | Force a single Groq model |
 | `CHROME_PATH` | no | Leave empty on Render. The bundled `@sparticuz/chromium` is used. |
 
@@ -33,9 +32,9 @@ Deploy the backend first, because the frontend build needs its URL.
 4. Deploy, then open `https://<your-service>.onrender.com/api/health`. It should return `{"status":"ok","db":"ok",…}`.
 5. Check PDF rendering: download one resume PDF from the deployed app and watch the Render logs.
 
-**Memory:** Chrome needs RAM. `@sparticuz/chromium` needs at least 512 MB and recommends about 1.6 GB, so **Standard (2 GB)** is the safe choice. Starter (512 MB) may work for light use. Applicant ZIPs render PDFs one at a time to keep memory flat. The free plan sleeps when idle, so the first request after a sleep takes about 30–60 s.
+**Memory:** Chrome needs RAM. `@sparticuz/chromium` needs at least 512 MB and recommends about 1.6 GB, so **Standard (2 GB)** is the safe choice. Starter (512 MB) may work for light use. The free plan sleeps when idle, so the first request after a sleep takes about 30–60 s.
 
-**Rate limit:** the API allows 300 requests per 15 minutes per IP. A whole campus behind one college Wi-Fi IP can hit that during a drive. Raise `max` in `backend/src/index.js` if that happens.
+**Rate limit:** the API allows 300 requests per 15 minutes per IP. Many users behind one shared IP (e.g. campus Wi-Fi) can hit that. Raise `max` in `backend/src/index.js` if that happens.
 
 ## 2. Frontend on Vercel
 
@@ -52,7 +51,6 @@ Deploy the backend first, because the frontend build needs its URL.
 
 ## 3. After the first deploy
 
-- Sign up as **Placement cell** with `TPO_INVITE_CODE` to create a college. Students then pick that college at sign-up (or later, on their dashboard).
 - Shared resume links look like `https://<frontend>/r/<slug>`. They are read-only, marked `noindex`, and stop working as soon as the student turns sharing off.
 
 ## Local development

@@ -94,7 +94,7 @@ const useResumeStore = create((set, get) => ({
     const snapshot = currentResume;
     set({ saving: true });
     try {
-      // Store the ATS score with the resume so the dashboard and placement cell see it
+      // Store the ATS score with the resume so the dashboard can show it
       const roleSkills = await loadRoleSkills(snapshot.selectedRole);
       const atsScore = computeATSScore(snapshot, roleSkills).score;
       await resumeAPI.update(snapshot.id, { ...pickServerFields(snapshot), atsScore });

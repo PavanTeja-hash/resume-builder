@@ -6,8 +6,6 @@ export const users = pgTable('users', {
   email: varchar('email', { length: 255 }).notNull().unique(),
   password: varchar('password', { length: 255 }).notNull(),
   fullName: varchar('full_name', { length: 255 }).notNull(),
-  role: varchar('role', { length: 20 }).notNull().default('student'), // student | tpo | admin
-  college: varchar('college', { length: 255 }),
   createdAt: timestamp('created_at').defaultNow().notNull(),
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
@@ -82,35 +80,3 @@ export const resumes = pgTable('resumes', {
   updatedAt: timestamp('updated_at').defaultNow().notNull(),
 });
 
-// College branding, keyed by lower(trim(college name))
-export const colleges = pgTable('colleges', {
-  key: varchar('key', { length: 255 }).primaryKey(),
-  name: varchar('name', { length: 255 }).notNull(),
-  logo: text('logo'),
-  accentColor: varchar('accent_color', { length: 7 }),
-  updatedBy: uuid('updated_by').references(() => users.id, { onDelete: 'set null' }),
-  updatedAt: timestamp('updated_at').defaultNow().notNull(),
-});
-
-// Placement drives created by a TPO for their college
-export const drives = pgTable('drives', {
-  id: uuid('id').defaultRandom().primaryKey(),
-  collegeKey: varchar('college_key', { length: 255 }).notNull(),
-  createdBy: uuid('created_by').references(() => users.id, { onDelete: 'cascade' }).notNull(),
-  company: varchar('company', { length: 255 }).notNull(),
-  role: varchar('role', { length: 255 }).notNull(),
-  jd: text('jd'),
-  deadline: timestamp('deadline').notNull(),
-  createdAt: timestamp('created_at').defaultNow().notNull(),
-});
-
-// A student's application to a drive, with a frozen copy of the resume sent
-export const applications = pgTable('applications', {
-  id: uuid('id').defaultRandom().primaryKey(),
-  driveId: uuid('drive_id').references(() => drives.id, { onDelete: 'cascade' }).notNull(),
-  userId: uuid('user_id').references(() => users.id, { onDelete: 'cascade' }).notNull(),
-  resumeId: uuid('resume_id').references(() => resumes.id, { onDelete: 'set null' }),
-  resumeSnapshot: jsonb('resume_snapshot').notNull(),
-  matchScore: integer('match_score'),
-  createdAt: timestamp('created_at').defaultNow().notNull(),
-});

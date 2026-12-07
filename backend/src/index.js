@@ -9,7 +9,6 @@ import resumeRoutes from './routes/resume.js';
 import aiRoutes from './routes/ai.js';
 import pdfRoutes from './routes/pdf.js';
 import publicRoutes from './routes/public.js';
-import placementRoutes from './routes/placement.js';
 import { templateMeta, generateSampleHTML } from './templates/index.js';
 import { logAIProviders } from './services/ai.js';
 import { pool } from './db/index.js';
@@ -56,8 +55,7 @@ const limiter = rateLimit({
 });
 app.use('/api/', limiter);
 
-// Brute-force protection: failed logins per IP, and signups per IP (signup is
-// also where the placement-cell invite code is checked, so it must not be guessable)
+// Brute-force protection: failed logins per IP and per account, and failed signups per IP
 // (Generous per IP: a whole campus lab can share one public IP.)
 app.use('/api/auth/login', rateLimit({
   windowMs: 15 * 60 * 1000,
@@ -76,7 +74,7 @@ app.use('/api/auth/login', rateLimit({
 app.use('/api/auth/signup', rateLimit({
   windowMs: 60 * 60 * 1000,
   max: 10,
-  skipSuccessfulRequests: true, // only failures (bad invite code, taken email) count
+  skipSuccessfulRequests: true, // only failures (e.g. email already taken) count
   message: { error: 'Too many failed sign-up attempts. Please try again later.' },
 }));
 
@@ -133,7 +131,6 @@ app.use('/api/resumes', resumeRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/pdf', pdfRoutes);
 app.use('/api/public', publicRoutes);
-app.use('/api/placement', placementRoutes);
 
 // 404 handler
 app.use((req, res) => {

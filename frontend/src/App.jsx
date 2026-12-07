@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import useAuthStore from './store/authStore';
-import { BrandingStyle } from './components/ui/Brand';
 import Spinner from './components/ui/Spinner';
 import LandingPage from './pages/LandingPage';
 
@@ -13,11 +12,7 @@ const DashboardPage = lazy(() => import('./pages/DashboardPage'));
 const BuilderPage = lazy(() => import('./pages/BuilderPage'));
 const CoverLetterPage = lazy(() => import('./pages/CoverLetterPage'));
 const InterviewPrepPage = lazy(() => import('./pages/InterviewPrepPage'));
-const DrivesPage = lazy(() => import('./pages/DrivesPage'));
-const TpoDashboardPage = lazy(() => import('./pages/TpoDashboardPage'));
 const PublicResumePage = lazy(() => import('./pages/PublicResumePage'));
-
-const isStaff = (user) => ['tpo', 'admin'].includes(user?.role);
 
 function ProtectedRoute({ children }) {
   const token = useAuthStore((s) => s.token);
@@ -25,16 +20,9 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
-function TpoRoute({ children }) {
-  const { token, user } = useAuthStore();
-  if (!token) return <Navigate to="/login" replace />;
-  if (!isStaff(user)) return <Navigate to="/dashboard" replace />;
-  return children;
-}
-
 function GuestRoute({ children }) {
-  const { token, user } = useAuthStore();
-  if (token) return <Navigate to={isStaff(user) ? '/tpo' : '/dashboard'} replace />;
+  const token = useAuthStore((s) => s.token);
+  if (token) return <Navigate to="/dashboard" replace />;
   return children;
 }
 
@@ -49,7 +37,6 @@ function PageFallback() {
 function App() {
   return (
     <Router>
-      <BrandingStyle />
       <Toaster
         position="top-center"
         gutter={8}
@@ -71,8 +58,6 @@ function App() {
           <Route path="/builder/:id?" element={<ProtectedRoute><BuilderPage /></ProtectedRoute>} />
           <Route path="/cover-letter/:id" element={<ProtectedRoute><CoverLetterPage /></ProtectedRoute>} />
           <Route path="/interview/:id" element={<ProtectedRoute><InterviewPrepPage /></ProtectedRoute>} />
-          <Route path="/drives" element={<ProtectedRoute><DrivesPage /></ProtectedRoute>} />
-          <Route path="/tpo" element={<TpoRoute><TpoDashboardPage /></TpoRoute>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>

@@ -70,8 +70,6 @@ export const authAPI = {
   signup: (data) => api.post('/auth/signup', data),
   login: (data) => api.post('/auth/login', data),
   me: () => api.get('/auth/me'),
-  updateMe: (data) => api.put('/auth/me', data),
-  colleges: () => api.get('/auth/colleges'),
 };
 
 // Resumes
@@ -119,18 +117,6 @@ export const pdfAPI = {
 export const publicAPI = {
   resume: (slug) => api.get(`/public/resumes/${encodeURIComponent(slug)}`),
   pdfUrl: (slug) => `${API_BASE}/public/resumes/${encodeURIComponent(slug)}/pdf`,
-};
-
-// Placement cell + drives
-export const placementAPI = {
-  students: () => api.get('/placement/students'),
-  branding: (data) => api.put('/placement/branding', data),
-  drives: () => api.get('/placement/drives'),
-  createDrive: (data) => api.post('/placement/drives', data),
-  deleteDrive: (id) => api.delete(`/placement/drives/${id}`),
-  apply: (id, resumeId) => api.post(`/placement/drives/${id}/apply`, { resumeId }),
-  applicants: (id) => api.get(`/placement/drives/${id}/applicants`),
-  zip: (id) => api.get(`/placement/drives/${id}/zip`, { responseType: 'blob', timeout: 300000 }),
 };
 
 export default api;

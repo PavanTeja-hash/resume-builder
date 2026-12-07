@@ -15,9 +15,9 @@ export default function LoginPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const data = await login({ email, password });
+      await login({ email, password });
       toast.success('Welcome back!');
-      navigate(['tpo', 'admin'].includes(data?.user?.role) ? '/tpo' : '/dashboard');
+      navigate('/dashboard');
     } catch (err) {
       toast.error(err.message);
     }

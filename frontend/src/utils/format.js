@@ -1,4 +1,4 @@
-// Small display helpers shared by the dashboard and placement-cell pages
+// Small display helpers shared by the dashboard and builder pages
 export function getTimeAgo(date) {
   const d = new Date(date);
   if (Number.isNaN(d.getTime())) return '';

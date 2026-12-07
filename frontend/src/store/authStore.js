@@ -37,23 +37,6 @@ const useAuthStore = create((set) => ({
     }
   },
 
-  // Refresh role / college / branding from the server (e.g. after the TPO changes branding)
-  refreshMe: async () => {
-    try {
-      const res = await authAPI.me();
-      localStorage.setItem('user', JSON.stringify(res.data.user));
-      set({ user: res.data.user });
-      return res.data.user;
-    } catch {
-      return null;
-    }
-  },
-
-  setUser: (user) => {
-    localStorage.setItem('user', JSON.stringify(user));
-    set({ user });
-  },
-
   logout: () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');

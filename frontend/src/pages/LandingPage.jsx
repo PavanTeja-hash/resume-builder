@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
-  HiOutlineSparkles, HiOutlineChartBar, HiOutlineMicrophone, HiOutlineBriefcase, HiOutlineTemplate, HiOutlineDownload,
-  HiOutlineShare, HiOutlineChatAlt2, HiOutlineUsers, HiOutlineArchive, HiOutlineColorSwatch, HiOutlineChevronDown,
+  HiOutlineSparkles, HiOutlineChartBar, HiOutlineMicrophone, HiOutlineTemplate, HiOutlineDownload,
+  HiOutlineShare, HiOutlineChatAlt2, HiOutlineArchive, HiOutlineChevronDown,
   HiOutlineCheck, HiOutlineArrowRight, HiOutlinePencilAlt, HiOutlineMail,
 } from 'react-icons/hi';
 import A4Frame from '../components/builder/A4Frame';
@@ -162,18 +162,11 @@ const FEATURES = [
   { icon: HiOutlineChartBar, title: 'Live ATS score', desc: 'A 0–100 score with exact fixes — and a job-match % when you paste a JD.' },
   { icon: HiOutlineSparkles, title: 'AI polish, never invent', desc: 'Rewrites your lines with impact. Adds nothing you didn\'t do.' },
   { icon: HiOutlineMicrophone, title: 'Voice input', desc: 'Tap the mic and talk. Tuned for Indian English.' },
-  { icon: HiOutlineBriefcase, title: 'Campus drives', desc: 'See open drives from your placement cell and apply in one tap.' },
+  { icon: HiOutlineArchive, title: 'Import your old resume', desc: 'Upload a PDF and we pull it into the editor for you to review.' },
   { icon: HiOutlineTemplate, title: 'Tailor per job', desc: 'One click makes a copy reworded for a specific company\'s JD.' },
   { icon: HiOutlineMail, title: 'Cover letters', desc: 'Drafted from your resume, editable, downloadable as PDF.' },
   { icon: HiOutlineChatAlt2, title: 'Interview prep', desc: '10 questions you\'ll likely face, from your own projects — with hints.' },
   { icon: HiOutlineShare, title: 'Share link + WhatsApp', desc: 'A read-only link you can switch off any time.' },
-];
-
-const TPO_POINTS = [
-  { icon: HiOutlineUsers, title: 'See every student\'s readiness', desc: 'Completion %, ATS score, branch and target role — filter and export to CSV.' },
-  { icon: HiOutlineBriefcase, title: 'Run drives without spreadsheets', desc: 'Post the JD and deadline. Students see their match and apply with one resume.' },
-  { icon: HiOutlineArchive, title: 'All resumes in one ZIP', desc: 'Download every applicant\'s PDF plus a CSV summary, ready to forward to the company.' },
-  { icon: HiOutlineColorSwatch, title: 'Your college\'s branding', desc: 'Add your logo and colour — students see it across the app.' },
 ];
 
 const FAQ = [
@@ -182,7 +175,6 @@ const FAQ = [
   ['What if I have no internship?', 'Most freshers don\'t. We help you show hackathons, clubs, NSS/NCC and coursework projects instead.'],
   ['Does it handle Indian formats?', 'Yes — CGPA or percentage, Class X/XII with board, branch, and an optional backlogs field, in every template.'],
   ['Will it pass ATS?', 'Templates are single-column-friendly with real selectable text. Your live score shows exactly what to fix.'],
-  ['How does a placement cell join?', 'Sign up as "Placement cell" with the invite code from your ResumeAI administrator. Students then pick your college when they sign up.'],
 ];
 
 function FaqItem({ q, a }) {
@@ -215,7 +207,6 @@ export default function LandingPage() {
             <a href="#how" className="hover:text-primary-600">How it works</a>
             <a href="#templates" className="hover:text-primary-600">Templates</a>
             <a href="#features" className="hover:text-primary-600">Features</a>
-            <a href="#placement" className="hover:text-primary-600">For colleges</a>
           </div>
           <div className="flex items-center gap-1 sm:gap-3">
             <Link to="/login" className="px-3 sm:px-4 py-2 text-sm font-medium text-surface-700 hover:text-primary-600">Log in</Link>
@@ -239,14 +230,14 @@ export default function LandingPage() {
                 <span className="bg-gradient-to-r from-primary-600 to-accent-500 bg-clip-text text-transparent">written with you.</span>
               </h1>
               <p className="mt-5 text-base sm:text-lg text-surface-600 max-w-xl mx-auto lg:mx-0">
-                Type or speak in your own words. AI turns it into strong, honest resume lines, scores it like an ATS, and tailors it for every drive.
+                Type or speak in your own words. AI turns it into strong, honest resume lines, scores it like an ATS, and tailors it for every job.
               </p>
               <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                 <Link to="/signup" className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl text-white font-semibold bg-primary-500 hover:bg-primary-600 shadow-xl shadow-primary-500/30">
                   Build my resume — free <HiOutlineArrowRight />
                 </Link>
-                <a href="#placement" className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl font-semibold text-surface-800 bg-white ring-1 ring-surface-200 hover:bg-surface-50">
-                  For placement cells
+                <a href="#how" className="inline-flex items-center justify-center px-7 py-3.5 rounded-xl font-semibold text-surface-800 bg-white ring-1 ring-surface-200 hover:bg-surface-50">
+                  See how it works
                 </a>
               </div>
               <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 justify-center lg:justify-start text-sm text-surface-600">
@@ -315,31 +306,6 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* For placement cells */}
-        <section id="placement" className="py-20 sm:py-24 px-4 sm:px-6 bg-surface-900 text-white scroll-mt-16">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.2fr] gap-12 items-center">
-            <motion.div {...fade}>
-              <p className="text-sm font-semibold text-accent-400 mb-2">For placement cells (TPOs)</p>
-              <h2 className="text-3xl sm:text-4xl font-bold">Know who's ready before the company arrives.</h2>
-              <p className="mt-4 text-surface-300 leading-relaxed">
-                One dashboard for your whole batch: resume readiness, drives, applications and every PDF — branded with your college's logo.
-              </p>
-              <Link to="/signup" className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold bg-white text-surface-900 hover:bg-surface-100">
-                Set up your college <HiOutlineArrowRight />
-              </Link>
-            </motion.div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {TPO_POINTS.map(({ icon: Icon, title, desc }, i) => (
-                <motion.div key={title} {...fade} transition={{ duration: 0.4, delay: i * 0.06 }} className="rounded-2xl bg-white/5 ring-1 ring-white/10 p-5">
-                  <Icon className="text-2xl text-accent-400 mb-3" />
-                  <h3 className="font-semibold mb-1">{title}</h3>
-                  <p className="text-sm text-surface-300 leading-relaxed">{desc}</p>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* FAQ */}
         <section id="faq" className="py-20 sm:py-24 px-4 sm:px-6 scroll-mt-16">
           <div className="max-w-3xl mx-auto">
@@ -370,7 +336,6 @@ export default function LandingPage() {
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2" aria-label="Footer">
             <a href="#how" className="hover:text-primary-600">How it works</a>
             <a href="#templates" className="hover:text-primary-600">Templates</a>
-            <a href="#placement" className="hover:text-primary-600">For colleges</a>
             <a href="#faq" className="hover:text-primary-600">FAQ</a>
             <Link to="/login" className="hover:text-primary-600">Log in</Link>
           </nav>

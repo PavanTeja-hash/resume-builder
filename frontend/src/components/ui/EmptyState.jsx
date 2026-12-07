@@ -13,25 +13,6 @@ const ART = {
       <path d="M84 59v14M77 66h14" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
     </svg>
   ),
-  drives: (
-    <svg viewBox="0 0 120 100" className="w-full h-full" aria-hidden="true">
-      <ellipse cx="60" cy="92" rx="42" ry="5" fill="var(--color-primary-100)" />
-      <rect x="22" y="30" width="76" height="52" rx="8" fill="#fff" stroke="var(--color-primary-300)" strokeWidth="2" />
-      <path d="M46 30v-8a6 6 0 016-6h16a6 6 0 016 6v8" fill="none" stroke="var(--color-primary-400)" strokeWidth="2.5" />
-      <rect x="22" y="46" width="76" height="6" fill="var(--color-primary-100)" />
-      <rect x="54" y="43" width="12" height="12" rx="3" fill="var(--color-primary-500)" />
-    </svg>
-  ),
-  students: (
-    <svg viewBox="0 0 120 100" className="w-full h-full" aria-hidden="true">
-      <ellipse cx="60" cy="92" rx="42" ry="5" fill="var(--color-primary-100)" />
-      <circle cx="42" cy="40" r="12" fill="var(--color-primary-200)" />
-      <circle cx="78" cy="40" r="12" fill="var(--color-primary-300)" />
-      <path d="M22 82c2-14 10-22 20-22s18 8 20 22" fill="var(--color-primary-200)" />
-      <path d="M58 82c2-14 10-22 20-22s18 8 20 22" fill="var(--color-primary-300)" />
-      <path d="M48 18l12-6 12 6-12 6z" fill="var(--color-primary-500)" />
-    </svg>
-  ),
   questions: (
     <svg viewBox="0 0 120 100" className="w-full h-full" aria-hidden="true">
       <ellipse cx="60" cy="92" rx="42" ry="5" fill="var(--color-primary-100)" />
