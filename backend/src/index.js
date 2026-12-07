@@ -56,6 +56,30 @@ const limiter = rateLimit({
 });
 app.use('/api/', limiter);
 
+// Brute-force protection: failed logins per IP, and signups per IP (signup is
+// also where the placement-cell invite code is checked, so it must not be guessable)
+// (Generous per IP: a whole campus lab can share one public IP.)
+app.use('/api/auth/login', rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  skipSuccessfulRequests: true, // only failed attempts count, so real users are not locked out
+  message: { error: 'Too many failed sign-in attempts. Please wait 15 minutes and try again.' },
+}));
+// ...and per account, so an attacker rotating IPs still can't hammer one email
+app.use('/api/auth/login', rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 20,
+  skipSuccessfulRequests: true,
+  keyGenerator: (req) => `email:${String(req.body?.email || '').trim().toLowerCase().slice(0, 255)}`,
+  message: { error: 'Too many failed sign-in attempts for this account. Please try again in an hour.' },
+}));
+app.use('/api/auth/signup', rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 10,
+  skipSuccessfulRequests: true, // only failures (bad invite code, taken email) count
+  message: { error: 'Too many failed sign-up attempts. Please try again later.' },
+}));
+
 // AI route gets stricter rate limiting
 const aiLimiter = rateLimit({
   windowMs: 60 * 1000, // 1 minute

@@ -67,12 +67,12 @@ export function modernCleanTemplate(data) {
     <div class="contact">
       ${[
         p.email && `<a href="mailto:${esc(p.email)}">${esc(p.email)}</a>`,
-        p.phone,
-        p.location,
+        p.phone && esc(p.phone),
+        p.location && esc(p.location),
         p.linkedin && `<a href="${url(p.linkedin)}">LinkedIn</a>`,
         p.github && `<a href="${url(p.github)}">GitHub</a>`,
         p.portfolio && `<a href="${url(p.portfolio)}">Portfolio</a>`,
-      ].filter(Boolean).map(x => `<span>${typeof x === 'string' && !x.startsWith('<') ? esc(x) : x}</span>`).join('')}
+      ].filter(Boolean).map(x => `<span>${x}</span>`).join('')}
     </div>
   </div>
   <div class="divider"></div>

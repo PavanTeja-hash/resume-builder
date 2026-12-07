@@ -7,6 +7,7 @@ import { authenticateToken, requireRole, loadAccount, collegeKey } from '../midd
 import { generateResumeHTML } from '../templates/index.js';
 import { renderPdf } from '../services/pdf.js';
 import { jdMatchScore } from '../utils/keywords.js';
+import { serverAtsScore } from '../utils/serverAts.js';
 
 // Placement cell (TPO) + placement drives.
 // Every TPO query is scoped to the TPO's own college (req.account.collegeKey).
@@ -65,10 +66,12 @@ router.get('/students', tpo, async (req, res) => {
       .from(resumes)
       .where(sql`${resumes.userId} IN (${sql.join(ids.map((id) => sql`${id}`), sql`, `)})`)
       .orderBy(desc(resumes.updatedAt));
-    // Each student is represented by their best resume: highest ATS score, then most recently edited
+    // Each student is represented by their best resume: highest ATS score, then most recently edited.
+    // Scores are recomputed here from content, so a score written by an older client can't be forged.
     const latest = new Map();
     const counts = new Map();
-    for (const r of rows) {
+    for (const row of rows) {
+      const r = { ...row, atsScore: serverAtsScore(row) };
       counts.set(r.userId, (counts.get(r.userId) || 0) + 1);
       const cur = latest.get(r.userId);
       if (!cur || (r.atsScore ?? -1) > (cur.atsScore ?? -1)) latest.set(r.userId, r);
@@ -98,15 +101,24 @@ router.get('/students', tpo, async (req, res) => {
 // ---------------------------------------------------------------------------
 // TPO: college branding (logo + accent colour)
 // ---------------------------------------------------------------------------
-const LOGO = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+const LOGO = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/;
+// The declared type is only a claim: check the decoded bytes really are that image format
+export const isRealImage = (type, b64) => {
+  const b = Buffer.from(b64.slice(0, 64), 'base64');
+  if (type === 'png') return b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
+  if (type === 'jpeg') return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+  if (type === 'webp') return b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP';
+  return false;
+};
 router.put('/branding', tpo, async (req, res) => {
   try {
     const { logo, accentColor } = req.body || {};
     const update = {};
     if (logo === null || logo === '') update.logo = null;
     else if (logo !== undefined) {
-      if (typeof logo !== 'string' || !LOGO.test(logo)) return res.status(400).json({ error: 'Logo must be a PNG, JPG or WebP image.' });
-      if (logo.length > 280000) return res.status(400).json({ error: 'Logo is too large — keep it under 200 KB.' });
+      if (typeof logo === 'string' && logo.length > 280000) return res.status(400).json({ error: 'Logo is too large — keep it under 200 KB.' });
+      const m = typeof logo === 'string' ? logo.match(LOGO) : null;
+      if (!m || !isRealImage(m[1], m[2])) return res.status(400).json({ error: 'Logo must be a PNG, JPG or WebP image.' });
       update.logo = logo;
     }
     if (accentColor === null || accentColor === '') update.accentColor = null;
@@ -207,7 +219,8 @@ router.post('/drives/:id/apply', loadAccount, async (req, res) => {
     const [r] = await db.select().from(resumes).where(and(eq(resumes.id, String(req.body?.resumeId || '')), eq(resumes.userId, req.account.id)));
     if (!r) return res.status(404).json({ error: 'Choose one of your resumes to apply with.' });
 
-    const { id, userId, shareSlug, isPublic, coverLetter, freeText, aiGeneratedContent, ...snapshot } = r;
+    const { id, userId, shareSlug, isPublic, coverLetter, freeText, aiGeneratedContent, ...rest } = r;
+    const snapshot = { ...rest, atsScore: serverAtsScore(r) };
     const matchScore = jdMatchScore(r, d.jd || '');
     const values = { driveId: d.id, userId: req.account.id, resumeId: r.id, resumeSnapshot: snapshot, matchScore, createdAt: new Date() };
     const [app] = await db
@@ -241,7 +254,7 @@ router.get('/drives/:id/applicants', tpo, async (req, res) => {
     res.json({
       drive: d,
       applicants: rows.map(({ snapshot, ...a }) => ({
-        ...a, branch: branchOf(snapshot), atsScore: snapshot?.atsScore ?? null, completion: completion(snapshot),
+        ...a, branch: branchOf(snapshot), atsScore: serverAtsScore(snapshot), completion: completion(snapshot),
       })),
     });
   } catch (err) {
@@ -266,9 +279,16 @@ router.get('/drives/:id/zip', tpo, async (req, res) => {
       let file = `${safeName(a.fullName)}.pdf`;
       for (let n = 2; used.has(file); n++) file = `${safeName(a.fullName)}_${n}.pdf`;
       used.add(file);
-      const { pdf } = await renderPdf(generateResumeHTML(a.snapshot || {}));
-      zip.file(file, pdf);
-      csv.push([a.fullName, a.email, branchOf(a.snapshot), a.matchScore ?? '', a.snapshot?.atsScore ?? '', new Date(a.appliedAt).toISOString(), file].map(csvCell).join(','));
+      // One broken resume must not block the whole drive's export
+      try {
+        const { pdf } = await renderPdf(generateResumeHTML(a.snapshot || {}));
+        zip.file(file, pdf);
+      } catch (err) {
+        if (err.code === 'NO_BROWSER') throw err;
+        console.error(`ZIP: could not render applicant ${a.userId}:`, err.message);
+        file = 'could not render';
+      }
+      csv.push([a.fullName, a.email, branchOf(a.snapshot), a.matchScore ?? '', serverAtsScore(a.snapshot) ?? '', new Date(a.appliedAt).toISOString(), file].map(csvCell).join(','));
     }
     zip.file('applicants.csv', `﻿${csv.join('\r\n')}`);
     const buf = await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' });

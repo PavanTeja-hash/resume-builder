@@ -5,6 +5,11 @@ import { db } from '../db/index.js';
 import { resumes } from '../db/schema.js';
 import { eq, and, desc } from 'drizzle-orm';
 import { authenticateToken } from '../middleware/auth.js';
+import { serverAtsScore } from '../utils/serverAts.js';
+import { templateMeta } from '../templates/index.js';
+
+const TEMPLATE_IDS = new Set(templateMeta.map((t) => t.id));
+const validTemplate = (id) => typeof id === 'string' && TEMPLATE_IDS.has(id);
 
 const router = Router();
 
@@ -56,7 +61,7 @@ router.post('/', async (req, res) => {
       .values({
         userId: req.user.id,
         title: title || 'Untitled Resume',
-        templateId: templateId || 'classic-latex',
+        templateId: validTemplate(templateId) ? templateId : 'classic-latex',
       })
       .returning();
 
@@ -70,9 +75,9 @@ router.post('/', async (req, res) => {
 // PUT /api/resumes/:id — update a resume (save draft)
 router.put('/:id', async (req, res) => {
   try {
-    // Verify ownership
+    // Verify ownership (the full row is also needed to score the result)
     const [existing] = await db
-      .select({ id: resumes.id })
+      .select()
       .from(resumes)
       .where(and(eq(resumes.id, req.params.id), eq(resumes.userId, req.user.id)));
 
@@ -84,8 +89,8 @@ router.put('/:id', async (req, res) => {
       'title', 'templateId', 'isComplete', 'personalInfo', 'education',
       'experience', 'projects', 'selectedRole', 'skills', 'certifications',
       'achievements', 'languages', 'hobbies', 'freeText', 'aiGeneratedContent',
-      'summary', 'sectionOrder', 'atsScore', 'coverLetter',
-    ];
+      'summary', 'sectionOrder', 'coverLetter',
+    ]; // atsScore is NOT accepted from the client: the server computes it below
 
     // Map camelCase to snake_case for DB
     const fieldMap = {
@@ -106,7 +111,6 @@ router.put('/:id', async (req, res) => {
       aiGeneratedContent: 'ai_generated_content',
       summary: 'summary',
       sectionOrder: 'section_order',
-      atsScore: 'ats_score',
       coverLetter: 'cover_letter',
     };
 
@@ -116,21 +120,23 @@ router.put('/:id', async (req, res) => {
         updateData[field] = req.body[field];
       }
     }
-    // hobbies is a TEXT column: store lists as "a, b, c"
-    if (updateData.atsScore !== undefined) {
-      const n = Math.round(Number(updateData.atsScore));
-      updateData.atsScore = updateData.atsScore === null || !Number.isFinite(n) ? null : Math.max(0, Math.min(100, n));
+    if (updateData.templateId !== undefined && !validTemplate(updateData.templateId)) {
+      return res.status(400).json({ error: 'Unknown template.' });
     }
     if (typeof updateData.coverLetter === 'string') updateData.coverLetter = updateData.coverLetter.slice(0, 20000);
+    // hobbies is a TEXT column: store lists as "a, b, c"
     if (Array.isArray(updateData.hobbies)) {
       updateData.hobbies = updateData.hobbies.map((h) => String(h).trim()).filter(Boolean).join(', ');
     }
     updateData.updatedAt = new Date();
 
+    // Score the resume as it will be after this save (stored row + incoming fields)
+    updateData.atsScore = serverAtsScore({ ...existing, ...updateData });
+
     const [updated] = await db
       .update(resumes)
       .set(updateData)
-      .where(eq(resumes.id, req.params.id))
+      .where(eq(resumes.id, existing.id))
       .returning();
 
     res.json({ resume: updated });

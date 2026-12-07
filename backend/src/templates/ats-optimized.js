@@ -40,11 +40,11 @@ export function atsOptimizedTemplate(data) {
   <div class="header">
     <h1>${esc(p.fullName || 'Your Name')}</h1>
     <div class="contact">
-      ${[p.email, p.phone, p.location,
+      ${[p.email && esc(p.email), p.phone && esc(p.phone), p.location && esc(p.location),
         p.linkedin && `<a href="${url(p.linkedin)}">LinkedIn</a>`,
         p.github && `<a href="${url(p.github)}">GitHub</a>`,
         p.portfolio && `<a href="${url(p.portfolio)}">Portfolio</a>`,
-      ].filter(Boolean).map(x => typeof x === 'string' && !x.startsWith('<') ? esc(x) : x).join('<span class="sep">|</span>')}
+      ].filter(Boolean).join('<span class="sep">|</span>')}
     </div>
   </div>
 

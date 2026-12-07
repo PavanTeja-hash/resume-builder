@@ -113,7 +113,8 @@ Job description: ${String(jd).slice(0, 3000) || 'not given'}
 Resume:
 ${resumeBrief(resume)}`;
   const res = await callLLM({ task: 'cover-letter', system: COVER_PROMPT, user, maxTokens: 1400, temperature: 0.6 });
-  if (res?.text) return { letter: res.text.replace(/^```\w*\n?|```$/g, '').trim(), provider: res.provider };
+  // 320 words is ~2,200 characters; the cap keeps this from being used as a general text generator
+  if (res?.text) return { letter: res.text.replace(/^```\w*\n?|```$/g, '').trim().slice(0, 4000), provider: res.provider };
 
   // Fallback: a plain, fact-only template the student can edit
   const proj = (resume.projects || [])[0];

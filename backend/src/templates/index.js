@@ -56,7 +56,8 @@ export const templateMeta = [
 
 export function generateResumeHTML(resumeData) {
   const templateId = resumeData.templateId || resumeData.template_id || 'classic-latex';
-  const templateFn = templates[templateId] || classicLatexTemplate;
+  // hasOwn: ids like "constructor" or "toString" must not resolve to Object.prototype
+  const templateFn = Object.hasOwn(templates, templateId) ? templates[templateId] : classicLatexTemplate;
   return withOnePageFit(templateFn(normalizeData(resumeData)));
 }
 
@@ -161,7 +162,9 @@ function normalizeData(data) {
       techStack: p.techStack || p.technologies || '',
       bullets: mergeBullets(p.bullets, p.description),
     })),
-    skills: arr(data.skills).filter((s) => s && (typeof s === 'string' || s.category || s.items)),
+    skills: arr(data.skills)
+      .filter((s) => s && (typeof s === 'string' || s.category || s.items))
+      .map((s) => (typeof s === 'string' ? s : { ...s, items: arr(s.items) })),
     certifications: arr(data.certifications),
     achievements: arr(data.achievements),
     languages: arr(data.languages)
@@ -169,7 +172,7 @@ function normalizeData(data) {
       .filter((l) => l && l.language),
     hobbies: toList(data.hobbies).join(', '),
     summary: data.summary || p.summary || '',
-    sectionOrder: data.sectionOrder || data.section_order || [
+    sectionOrder: [data.sectionOrder, data.section_order].find(Array.isArray) || [
       'personalInfo', 'summary', 'education', 'experience',
       'projects', 'skills', 'certifications', 'achievements',
       'languages', 'hobbies',
@@ -214,7 +217,8 @@ export function esc(str) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 // Helper: safe absolute URL for href attributes ("github.com/x" -> "https://github.com/x")
